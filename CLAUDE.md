@@ -83,11 +83,16 @@ and is not in the designers' files yet.
 - In the phone layout (999px and below) the desktop ribbons are hidden. Half-size fold
   ribbons take their place: each one comes in from the screen edge, is centered on a
   section edge, and stays inside the sections' padding so it never sits on text.
-  Where a card is the last thing before the section edge (the cards above the 360
-  Review on Home, the form card on Contact), the fold slides toward the card so one
-  piece tucks behind the card's corner; it still never sits on text.
+  Where a card is the last thing before the section edge (the form card on Contact),
+  the fold slides toward the card so one piece tucks behind the card's corner; it
+  still never sits on text.
   These were added at Michael's request on Dec 10, 2026 and are not in the designers'
   files yet
+- The long desktop ribbon on Home has a half-size phone version that follows the same
+  path: it runs behind the cards, folds on the right of the 360 Review, comes back as
+  a dark piece, folds again and leaves off the right edge. A 64px strip on the right
+  of that section is kept clear of text for it. Added at Michael's request on
+  Dec 10, 2026; not in the designers' files yet
 - Anchor ribbons to section edges, not fixed pixel offsets, so copy changes do not push them out of line
 
 Never invent new colors, fonts, spacing scales, or ribbon shapes. If a request needs

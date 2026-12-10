@@ -1,0 +1,52 @@
+---
+/*
+  Half-size long ribbon for the phone layout (below 1000px). Hidden on desktop.
+  It is the phone version of the desktop RibbonZ and follows the same path:
+
+    1. a light piece comes down from the left screen edge, behind the cards above,
+    2. it folds on the right of the section it is placed in,
+    3. a dark piece comes back down to the left, stopping short of the text,
+    4. it folds again and a light piece leaves off the right screen edge.
+
+  Both folds sit in a strip on the right of the section that the stylesheet keeps
+  clear of text (--lane), so the ribbon never sits on text. Everything is placed
+  from the right edge of the text column, so it follows the margin on wider screens.
+
+  Ribbon rules (see CLAUDE.md): 45px thick (half of the desktop 90px), measured
+  straight up and down, 45 degree pieces only, both folds are real 90 degree
+  turns, light pieces parallel, dark pieces parallel.
+*/
+interface Props {
+  /** Unique id on the page, used for the gradients */
+  id: string;
+  /** How far below the top of the section the first fold is centered, in px */
+  drop?: number;
+}
+const { id, drop = 70 } = Astro.props;
+
+const h = 45 / 2; // half the thickness
+const run = 60; // how far the dark piece comes back to the left
+const out = 8; // how far the first fold sits to the right of the text column
+const arm = 860; // drawn length of the first light piece (reaches the left edge at any phone-layout width)
+const tail = 250; // drawn length of the last light piece (reaches the right edge at any phone-layout width)
+const fade = 140; // length of the color fades
+
+// x = 0, y = 0 is the center of the first fold. The second fold is at (-run, run).
+const first = [[0, -h], [0, h], [-arm, h - arm], [-arm, -h - arm]];
+const back = [[0, -h], [0, h], [-run, h + run], [-run, -h + run]];
+const last = [[-run, -h + run], [-run, h + run], [-run + tail, h + run + tail], [-run + tail, -h + run + tail]];
+const pts = (p: number[][]) => p.map(([x, y]) => `${x},${y}`).join(' ');
+
+const width = arm + tail - run;
+const height = arm + run + tail + h * 2;
+---
+<svg class="ribbon ribbon-sm sm-z" style={`--z-arm:${arm}px;--z-up:${arm + h}px;--z-out:${out}px;--z-drop:${drop}px`} width={width} height={height} viewBox={`${-arm} ${-arm - h} ${width} ${height}`} xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id={`${id}-a`} gradientUnits="userSpaceOnUse" x1={-fade} y1={-fade} x2="0" y2="0"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient>
+    <linearGradient id={`${id}-b`} gradientUnits="userSpaceOnUse" x1="0" y1="0" x2={-run} y2={run}><stop offset="0" stop-color="#4f8c3c"/><stop offset="1" stop-color="#356b2e"/></linearGradient>
+    <linearGradient id={`${id}-c`} gradientUnits="userSpaceOnUse" x1={-run} y1={run} x2={-run + fade} y2={run + fade}><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient>
+  </defs>
+  <polygon points={pts(first)} fill={`url(#${id}-a)`}/>
+  <polygon points={pts(last)} fill={`url(#${id}-c)`}/>
+  <polygon points={pts(back)} fill={`url(#${id}-b)`}/>
+</svg>

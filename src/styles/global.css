@@ -346,11 +346,16 @@ section{padding:56px var(--side)}
 .ribbon-sm.sm-tuck.sm-bottom{top:auto;bottom:var(--sm-lift);z-index:0}
 .ribbon-sm.sm-tuck.sm-left{left:calc(var(--side) + var(--sm-past) - var(--sm-w))}
 .ribbon-sm.sm-tuck.sm-right{right:calc(var(--side) + var(--sm-past) - var(--sm-w))}
+/* long phone ribbon: its first fold is placed from the right edge of the text column,
+   and it is stacked behind the cards of the section above */
+.ribbon-sm.sm-z{top:calc(var(--z-drop) - var(--z-up));left:calc(100% - var(--side) + var(--z-out) - var(--z-arm));transform:none;z-index:1}
 .band.photo{padding:64px 0 72px}
 .band .scroll{font-size:28px;margin-left:-140px}
 .standv3 .big{font-size:22px}
 .fence .cards{grid-template-columns:1fr;gap:16px}
-.r360{grid-template-columns:1fr;gap:18px}
+/* the strip on the right is kept clear of text for the long phone ribbon */
+.r360{grid-template-columns:1fr;gap:18px;padding-right:64px}
+.r360 .btn{white-space:nowrap}
 .r360 .pains p,.r360 .sol{font-size:16px}
 .r360 .pains p{white-space:normal}
 .adv h2{font-size:28px}
