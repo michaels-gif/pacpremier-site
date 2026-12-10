@@ -1,0 +1,85 @@
+---
+/*
+  The long three-piece ribbon: it comes in from the top left (through the section
+  above), folds back on itself, then runs down and to the right.
+
+  It is drawn as three separate layers so each piece can sit at its own depth:
+    rb  first light piece, sits behind cards in the section above
+    rf  dark fold, sits on top
+    rt  light tail, sits behind the sections that follow
+
+  All coordinates are measured from the top-left corner of the section this
+  component is placed in, so the ribbon stays anchored to that section's edge.
+
+  Ribbon rules (see CLAUDE.md): 90px thick measured straight up and down,
+  45 degree pieces only, the fold is a real 90 degree turn, light pieces parallel.
+*/
+interface Props {
+  /** Unique id on the page, used for gradients and the shadow */
+  id: string;
+  /** Lower corner of the fold: where the first light piece ends */
+  foldX: number;
+  foldY: number;
+  /** Where the tail's lower edge ends (x). Past 1232 means it runs off the page. */
+  tailEndX: number;
+  /** How far above the section the drawing area starts, in px (default 300) */
+  above?: number;
+  /** Height of the tail's drawing area, in px */
+  tailHeight?: number;
+}
+const { id, foldX: fx, foldY: fy, tailEndX: ex, above = 300, tailHeight = 1750 } = Astro.props;
+
+const T = 90; // thickness, measured vertically
+const FOLD = 140; // how far the fold comes back
+
+// First light piece: from off the left edge down to the fold.
+const startLowX = -82.5;
+const startUpX = -37.5;
+const first = [
+  [startLowX, fy - (fx - startLowX)],
+  [fx, fy],
+  [fx, fy - T],
+  [startUpX, fy - T - (fx - startUpX)],
+];
+
+// Dark fold: turns 90 degrees and comes back down-left.
+const bx = fx - FOLD;
+const by = fy + FOLD;
+const fold = [
+  [fx, fy],
+  [bx, by],
+  [bx, by - T],
+  [fx, fy - T],
+];
+
+// Light tail: turns 90 degrees again and runs down-right, square-cut at the end.
+const tail = [
+  [bx, by],
+  [ex, by + (ex - bx)],
+  [ex + 45, by - T + (ex + 45 - bx)],
+  [bx, by - T],
+];
+
+const pts = (p: number[][]) => p.map(([x, y]) => `${x},${y}`).join(' ');
+const top = -above;
+const h = 600 + above;
+---
+<svg class="ribbon rb" style={`top:${top}px`} width="1232" height={h} viewBox={`0 ${top} 1232 ${h}`} xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id={`${id}-bl`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient>
+  </defs>
+  <polygon points={pts(first)} fill={`url(#${id}-bl)`}/>
+</svg>
+<svg class="ribbon rf" style={`top:${top}px`} width="1232" height={h} viewBox={`0 ${top} 1232 ${h}`} xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id={`${id}-fd`} x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8c3c"/><stop offset="1" stop-color="#356b2e"/></linearGradient>
+    <filter id={`${id}-sh`} x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#1d3a14" flood-opacity=".30"/></filter>
+  </defs>
+  <polygon points={pts(fold)} fill={`url(#${id}-fd)`} filter={`url(#${id}-sh)`}/>
+</svg>
+<svg class="ribbon rt" style={`top:${top}px`} width="1232" height={tailHeight} viewBox={`0 ${top} 1232 ${tailHeight}`} xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id={`${id}-tl`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient>
+  </defs>
+  <polygon points={pts(tail)} fill={`url(#${id}-tl)`}/>
+</svg>

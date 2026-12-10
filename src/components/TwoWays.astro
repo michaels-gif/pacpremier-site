@@ -1,0 +1,25 @@
+---
+/* Two side-by-side problems, then one centered answer. */
+interface Props {
+  title: string;
+  items: { title: string; text: string }[];
+  answerLabel: string;
+  answer: string;
+}
+const { title, items, answerLabel, answer } = Astro.props;
+---
+<section class="ways gray">
+  <h2 class="h2 ways-title">{title}</h2>
+  <div class="two">
+    {items.map((i) => (
+      <div>
+        <h3 class="h4">{i.title}</h3>
+        <p>{i.text}</p>
+      </div>
+    ))}
+  </div>
+  <div class="answer">
+    <h3 class="h3">{answerLabel}</h3>
+    <p class="h2">{answer}</p>
+  </div>
+</section>

@@ -1,0 +1,8 @@
+---
+/* Full-width coast photo with a large white statement. Each line breaks onto its own row. */
+interface Props { lines: string[] }
+const { lines } = Astro.props;
+---
+<section class="photo turnphoto">
+  <h2>{lines.map((l, i) => (<>{i > 0 && <br />}{l}</>))}</h2>
+</section>

@@ -1,0 +1,13 @@
+---
+/* Heading on the left, story paragraphs on the right. The long ribbon folds here. */
+import RibbonZ from './RibbonZ.astro';
+interface Props { heading: string; paragraphs: string[] }
+const { heading, paragraphs } = Astro.props;
+---
+<section class="story">
+  <RibbonZ id="rib-story" foldX={500} foldY={400} tailEndX={705} above={300} tailHeight={1300} />
+  <h2 class="h2">{heading}</h2>
+  <div class="txt">
+    {paragraphs.map((p) => <p>{p}</p>)}
+  </div>
+</section>

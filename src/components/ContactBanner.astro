@@ -1,0 +1,14 @@
+---
+/* Lake photo banner with a heading and the contact form in a white box. A folded ribbon enters from the right. */
+import RibbonFold from './RibbonFold.astro';
+import ContactForm from './ContactForm.astro';
+interface Props { heading: string; buttonLabel: string }
+const { heading, buttonLabel } = Astro.props;
+---
+<section class="contact photo">
+  <RibbonFold side="right" class="rib-adv" id="rib-contact" />
+  <h2 class="h2">{heading}</h2>
+  <div class="formwrap">
+    <ContactForm buttonLabel={buttonLabel} idPrefix="home" />
+  </div>
+</section>

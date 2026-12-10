@@ -1,0 +1,24 @@
+---
+/* Three advisors with a photo, title and one line each, plus a button. */
+import type { Member } from '../data/team';
+interface Props {
+  heading: string;
+  members: Member[];
+  cta: { label: string; href: string };
+}
+const { heading, members, cta } = Astro.props;
+---
+<section class="advteam">
+  <h2 class="h2">{heading}</h2>
+  <div class="trio">
+    {members.map((m) => (
+      <div class="p">
+        <div class="avatar"><img src={m.photo} alt="" width="512" height="512" loading="lazy"></div>
+        <h3 class="nm">{m.name}</h3>
+        <div class="tt">{m.title}</div>
+        <div class="ds">{m.short}</div>
+      </div>
+    ))}
+  </div>
+  <a class="btn" href={cta.href}>{cta.label}</a>
+</section>

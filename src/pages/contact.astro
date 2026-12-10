@@ -1,0 +1,20 @@
+---
+// Contact. Copy is word for word from design-source/contact.html and moves to Sanity later.
+import Base from '../layouts/Base.astro';
+import ContactMain from '../components/ContactMain.astro';
+import { erik, brian, todd } from '../data/team';
+---
+<Base title="Contact | Pacific Premier Insurance Associates">
+  <ContactMain
+    title="Good to meet you."
+    sub="Let’s find the gaps."
+    faces={[erik, brian, todd]}
+    response="One of our advisors will get back to you within one business day."
+    advisors={{
+      heading: 'For advisors',
+      text: 'Introducing a client? Call or email us directly, and tell us how involved you’d like to be.',
+      link: 'How we work with advisors',
+    }}
+    buttonLabel="Introduce yourself"
+  />
+</Base>

@@ -1,0 +1,13 @@
+---
+/* Green gradient statement block. Each line is its own paragraph; bold lines are emphasized. */
+interface Line { text: string; bold?: boolean }
+interface Props {
+  lines: Line[];
+  /** Lets long lines wrap (used on About Us) */
+  wrap?: boolean;
+}
+const { lines, wrap = false } = Astro.props;
+---
+<section class:list={['stake', { built: wrap }]}>
+  {lines.map((l) => (l.bold ? <p><b>{l.text}</b></p> : <p>{l.text}</p>))}
+</section>

@@ -1,0 +1,24 @@
+---
+/* The 360 Review: heading on the left, pain points and the offer on the right. The long ribbon folds here. */
+import RibbonZ from './RibbonZ.astro';
+interface Props {
+  heading: string;
+  pains: string[];
+  solution: string;
+  cta: { label: string; href: string };
+}
+const { heading, pains, solution, cta } = Astro.props;
+---
+<section class="r360-wrap">
+  <RibbonZ id="rib-360" foldX={470} foldY={270} tailEndX={1277.5} above={380} tailHeight={1750} />
+  <div class="r360">
+    <h2 class="h2">{heading}</h2>
+    <div>
+      <div class="pains">
+        {pains.map((p) => <p>{p}</p>)}
+      </div>
+      <p class="sol">{solution}</p>
+      <a class="btn" href={cta.href}>{cta.label}</a>
+    </div>
+  </div>
+</section>

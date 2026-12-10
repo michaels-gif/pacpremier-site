@@ -1,0 +1,23 @@
+---
+/*
+  The contact form fields.
+  NOT WIRED UP YET: where submissions go is still to be decided, so the button
+  does nothing for now. Do not add an action until that decision is made.
+*/
+interface Props {
+  buttonLabel: string;
+  /** Extra class on the form, e.g. "formcard" */
+  class?: string;
+  /** Prefix so field ids stay unique if two forms share a page */
+  idPrefix?: string;
+}
+const { buttonLabel, class: cls, idPrefix = 'cf' } = Astro.props;
+---
+<form class:list={['cform', cls]} onsubmit="return false">
+  <div class="field"><label for={`${idPrefix}-name`}>Name</label><input class="in" id={`${idPrefix}-name`} name="name" type="text" autocomplete="name"></div>
+  <div class="field"><label for={`${idPrefix}-email`}>Email</label><input class="in" id={`${idPrefix}-email`} name="email" type="email" autocomplete="email"></div>
+  <div class="field"><label for={`${idPrefix}-phone`}>Phone</label><input class="in" id={`${idPrefix}-phone`} name="phone" type="tel" autocomplete="tel"></div>
+  <div class="field"><label for={`${idPrefix}-intro`}>Who introduced you to us? <span>(optional)</span></label><input class="in" id={`${idPrefix}-intro`} name="introduced-by" type="text"></div>
+  <div class="field"><label for={`${idPrefix}-msg`}>What made you reach out today?</label><textarea class="ta" id={`${idPrefix}-msg`} name="message" placeholder="A building you’re buying, a renewal coming up, an umbrella your advisor mentioned…"></textarea></div>
+  <button class="btn" type="button">{buttonLabel}</button>
+</form>

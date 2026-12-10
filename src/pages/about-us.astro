@@ -1,0 +1,70 @@
+---
+// About Us. Copy is word for word from design-source/about-us.html and moves to Sanity later.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Story from '../components/Story.astro';
+import Stake from '../components/Stake.astro';
+import Stand from '../components/Stand.astro';
+import CardGrid from '../components/CardGrid.astro';
+import Leaders from '../components/Leaders.astro';
+import ClosePhoto from '../components/ClosePhoto.astro';
+import { nav } from '../data/site';
+import { leaders, moreTeam } from '../data/team';
+---
+<Base title="About Us | Pacific Premier Insurance Associates">
+  <Hero
+    variant="about-hero"
+    title="Good people to have on your side."
+    sub="We advise California real estate owners on all of their insurance, with one advisor holding the whole picture and a team behind them."
+    primary={{ label: 'Get started', href: nav.contact }}
+  />
+
+  <Story
+    heading="Why we started"
+    paragraphs={[
+      'Erik Motsenbocker started Pacific Premier in 2016. Before that, he ran an agency in San Diego for a nationally recognized insurance brand, where he worked for the company first. He wanted to work on behalf of the client, with many insurance companies to choose from.',
+      'The clients who needed that most had built something real in California. A few buildings. A business that runs on property. A home, a second home, a trust. Their insurance grew one policy at a time, spread across several agents, with no one holding it together the way an advisor should.',
+    ]}
+  />
+
+  <Stake
+    wrap
+    lines={[
+      { text: 'So we built around them.' },
+      { text: 'One advisor holds the whole picture, with a team behind them, year after year.', bold: true },
+    ]}
+  />
+
+  <Stand
+    heading="Where we stand"
+    lead="We’re independent."
+    text="No insurance company owns us or tells us what to recommend. They earn our recommendation by doing right by our clients."
+  />
+
+  <CardGrid
+    variant="values"
+    heading="How we work"
+    cards={[
+      { title: 'Our word is our bond.', text: 'We tell you what we’ll do and when, then we do it.' },
+      { title: 'We measure twice and cut once.', text: 'In insurance, the small details are the ones that matter later.' },
+      { title: 'We tell you the truth.', text: 'Even when it’s not what you want to hear, like when a cheaper policy turns out to be a different policy.' },
+      { title: 'We win together.', text: 'We work alongside the property managers, fiduciaries, wealth managers and attorneys already on your team.' },
+    ]}
+  />
+
+  <Leaders
+    id="team"
+    heading="Meet the team"
+    sub="One advisor holding the whole picture, with a team behind them. 60+ combined years of experience."
+    leaders={leaders}
+    moreHeading="More of our team"
+    more={moreTeam}
+  />
+
+  <ClosePhoto
+    photo="coast"
+    heading="Let’s get to know each other."
+    text="Bring us the insurance problem that’s on your mind. We’ll start there."
+    cta={{ label: 'Get started', href: nav.contact }}
+  />
+</Base>

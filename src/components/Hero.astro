@@ -1,0 +1,24 @@
+---
+/* Page hero: big headline, intro line, button, optional text link, and the 3D ring. */
+interface Link { label: string; href: string }
+interface Props {
+  title: string;
+  sub: string;
+  primary: Link;
+  link?: Link;
+  /** Extra class for a page-specific variant, e.g. "about-hero" */
+  variant?: string;
+}
+const { title, sub, primary, link, variant } = Astro.props;
+---
+<section class:list={['hero', variant]}>
+  <div class="copy">
+    <h1>{title}</h1>
+    <p class="sub">{sub}</p>
+    <div class="cta-row">
+      <a class="btn" href={primary.href}>{primary.label}</a>
+      {link && <a class="textlink" href={link.href}>{link.label}</a>}
+    </div>
+  </div>
+  <img src="/images/ring3d.png" alt="" width="1014" height="1044">
+</section>

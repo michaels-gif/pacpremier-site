@@ -1,0 +1,41 @@
+---
+/*
+  A single folded ribbon that enters from one side of a section and folds back out.
+  Ribbon rules (see CLAUDE.md): 90px thick measured straight up and down, 45 degree
+  pieces only, the fold is a real 90 degree turn. Hidden at 600px and below.
+
+  Position comes from a class in global.css (rib-team, rib-adv, rib-c), which
+  anchors it to the section's edge. "top" can nudge the anchor for one section.
+*/
+interface Props {
+  /** Which edge of the section it enters from */
+  side: 'left' | 'right';
+  /** Positioning class */
+  class: string;
+  /** Unique id on the page, used for the gradients */
+  id: string;
+  /** Optional distance from the section's top edge, in px */
+  top?: number;
+}
+const { side, class: cls, id, top } = Astro.props;
+const style = top === undefined ? undefined : `top:${top}px`;
+---
+{side === 'left' ? (
+  <svg class={`ribbon ${cls}`} style={style} width="300" height="600" viewBox="0 0 300 600" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id={`${id}-l`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient>
+      <linearGradient id={`${id}-d`} x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8c3c"/><stop offset="1" stop-color="#356b2e"/></linearGradient>
+    </defs>
+    <polygon points="165,175 165,265 -10,90 -10,0" fill={`url(#${id}-l)`}/>
+    <polygon points="165,175 165,265 -10,440 -10,350" fill={`url(#${id}-d)`}/>
+  </svg>
+) : (
+  <svg class={`ribbon ${cls}`} style={style} width="240" height="450" viewBox="0 0 240 450" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id={`${id}-l`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient>
+      <linearGradient id={`${id}-d`} x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8c3c"/><stop offset="1" stop-color="#356b2e"/></linearGradient>
+    </defs>
+    <polygon points="70,190 70,280 250,460 250,370" fill={`url(#${id}-l)`}/>
+    <polygon points="70,190 70,280 250,100 250,10" fill={`url(#${id}-d)`}/>
+  </svg>
+)}

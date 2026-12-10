@@ -1,0 +1,22 @@
+---
+/* Closing photo banner: heading, a line of text, optional phone and email line, and a button. A folded ribbon enters from the right. */
+import RibbonFold from './RibbonFold.astro';
+import { site } from '../data/site';
+interface Props {
+  heading: string;
+  text: string;
+  /** Show the phone and email line */
+  showContact?: boolean;
+  cta: { label: string; href: string };
+  /** Which background photo */
+  photo?: 'apts' | 'coast';
+}
+const { heading, text, showContact = false, cta, photo = 'apts' } = Astro.props;
+---
+<section class:list={['close', 'photo', { coast: photo === 'coast' }]}>
+  <RibbonFold side="right" class="rib-adv" id="rib-close" top={-160} />
+  <h2 class="h2">{heading}</h2>
+  <p>{text}</p>
+  {showContact && <p class="contactline"><a href={site.phoneHref}>{site.phone}</a> · <a href={site.emailHref}>{site.email}</a></p>}
+  <a class="btn" href={cta.href}>{cta.label}</a>
+</section>
