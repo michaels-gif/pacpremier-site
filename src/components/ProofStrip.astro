@@ -1,0 +1,16 @@
+---
+/* Proof strip under the home hero: one big number and the "partnering with" line. */
+interface Props {
+  num: string;
+  /** Label under the number. May contain a <br>. */
+  label: string;
+  /** Heading. Wrap the highlighted number in <span class="g">. */
+  heading: string;
+  text: string;
+}
+const { num, label, heading, text } = Astro.props;
+---
+<div class="proof">
+  <div class="stat"><div class="num">{num}</div><div class="lbl" set:html={label} /></div>
+  <div class="trusted"><h2 class="h3" set:html={heading} /><p set:html={text} /></div>
+</div>

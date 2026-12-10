@@ -1,0 +1,12 @@
+---
+/* Heading with plain paragraphs. A paragraph can start with a bold lead-in. */
+interface Props {
+  heading: string;
+  paragraphs: { lead?: string; text: string }[];
+}
+const { heading, paragraphs } = Astro.props;
+---
+<section class="why">
+  <h2 class="h2">{heading}</h2>
+  {paragraphs.map((p) => (p.lead ? <p><b>{p.lead}</b> {p.text}</p> : <p>{p.text}</p>))}
+</section>

@@ -1,0 +1,37 @@
+---
+/* Team section for About Us: leaders with full bios, then a row of more team members. */
+import type { Member } from '../data/team';
+interface Props {
+  heading: string;
+  sub: string;
+  leaders: Member[];
+  moreHeading: string;
+  more: Member[];
+  id?: string;
+}
+const { heading, sub, leaders, moreHeading, more, id } = Astro.props;
+---
+<section class="leaders" id={id}>
+  <h2 class="h2">{heading}</h2>
+  <p class="sub">{sub}</p>
+  <div class="grid">
+    {leaders.map((m) => (
+      <div class="leader">
+        <div class="avatar"><img src={m.photo} alt="" width="512" height="512" loading="lazy"></div>
+        <div><h3 class="nm">{m.name}</h3><div class="tt">{m.title}</div><div class="ds">{m.bio}</div></div>
+      </div>
+    ))}
+  </div>
+  <div class="acct">
+    <h3 class="h3">{moreHeading}</h3>
+    <div class="row">
+      {more.map((m) => (
+        <div class="person">
+          <div class="avatar"><img src={m.photo} alt="" width="512" height="512" loading="lazy"></div>
+          <div class="n">{m.name}</div>
+          <div class="t">{m.title}</div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,18 @@
+---
+/* Home page block that speaks to professional advisors and links to the For Advisors page. */
+interface Props {
+  heading: string;
+  kicker: string;
+  subheading: string;
+  paragraphs: string[];
+  cta: { label: string; href: string };
+}
+const { heading, kicker, subheading, paragraphs, cta } = Astro.props;
+---
+<section class="adv">
+  <h2>{heading}</h2>
+  <p class="kicker">{kicker}</p>
+  <h3 class="h3">{subheading}</h3>
+  {paragraphs.map((p) => <p>{p}</p>)}
+  <a class="btn" href={cta.href}>{cta.label}</a>
+</section>

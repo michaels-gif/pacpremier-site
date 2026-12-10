@@ -1,0 +1,11 @@
+---
+/* Short intro line with jump links to sections further down the page. */
+interface Props { text: string; links: { label: string; href: string }[] }
+const { text, links } = Astro.props;
+---
+<div class="onpage">
+  <p>{text}</p>
+  <div class="links">
+    {links.map((l) => <a href={l.href}><i class="chev"></i>{l.label}</a>)}
+  </div>
+</div>

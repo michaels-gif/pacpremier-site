@@ -1,0 +1,9 @@
+---
+/* Green photo band with a heading and one long line of coverage types that runs off both edges. */
+interface Props { heading: string; items: string[] }
+const { heading, items } = Astro.props;
+---
+<div class="band photo">
+  <h2 class="h2">{heading}</h2>
+  <div class="scroll">{items.map((item, i) => (<>{i > 0 && '•'}<span>{item}</span></>))}</div>
+</div>

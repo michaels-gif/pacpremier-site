@@ -1,0 +1,84 @@
+---
+/*
+  Half-size folded ribbon for the phone layout (below 1000px). Hidden on desktop.
+
+  It comes in from the screen edge, folds, and goes back out, centered on the top
+  edge of the section it is placed in (or the bottom edge with edge="bottom").
+  It is sized to stay inside the sections' padding so it never sits on text.
+
+  With tuck, the fold sits next to a card instead: it slides up (or down) so the
+  piece on the card's side runs behind the card's corner, and it reaches a fixed
+  distance past the card's edge, so it follows the side margin on wider screens.
+  Use it only where a card is the last thing before the section edge.
+
+  Ribbon rules (see CLAUDE.md): 45px thick here (half of the desktop 90px),
+  measured straight up and down, 45 degree pieces only, the fold is a real
+  90 degree turn, light pieces run parallel to the desktop light pieces.
+*/
+interface Props {
+  side: 'left' | 'right';
+  /** Unique id on the page, used for the gradients */
+  id: string;
+  /** How far the fold reaches in from the screen edge, in px. Keep it under 57. */
+  tip?: number;
+  /** Which edge of the section it is centered on */
+  edge?: 'top' | 'bottom';
+  /** Slide the fold behind the corner of the card next to it */
+  tuck?: boolean;
+}
+const { side, id, tip = 48, edge = 'top', tuck = false } = Astro.props;
+
+// Tucked version. The pieces are drawn long enough to reach the screen edge at
+// any phone-layout width; the stylesheet places the fold from the card's edge.
+const W = 260; // drawn length of each piece
+const past = 56; // how far the fold reaches past the card's edge
+const lift = 36; // how far the fold's center sits from the section edge, toward the card
+const fade = 140; // length of the color fade, measured from the fold
+
+const h = 45 / 2; // half the thickness
+const reach = tip + 5; // run a little past the screen edge
+const half = h + tip; // drawing area above and below the section edge
+
+// y = 0 is the section edge. Left: light piece above, dark below. Right: the reverse,
+// so light pieces stay parallel on both sides, as on desktop.
+const light = side === 'left'
+  ? [[tip, -h], [tip, h], [-5, h - reach], [-5, -h - reach]]
+  : [[0, -h], [0, h], [reach, h + reach], [reach, -h + reach]];
+const dark = side === 'left'
+  ? [[tip, -h], [tip, h], [-5, h + reach], [-5, -h + reach]]
+  : [[0, -h], [0, h], [reach, h - reach], [reach, -h - reach]];
+const pts = (p: number[][]) => p.map(([x, y]) => `${x},${y}`).join(' ');
+
+// Tucked: y = 0 is the center of the fold, and the fold is at x = W (left) or x = 0 (right).
+const tLight = side === 'left'
+  ? [[W, -h], [W, h], [0, h - W], [0, -h - W]]
+  : [[0, -h], [0, h], [W, h + W], [W, -h + W]];
+const tDark = side === 'left'
+  ? [[W, -h], [W, h], [0, h + W], [0, -h + W]]
+  : [[0, -h], [0, h], [W, h - W], [W, -h - W]];
+const gLight = side === 'left'
+  ? { x1: W - fade, y1: -fade, x2: W, y2: 0 }
+  : { x1: 0, y1: 0, x2: fade, y2: fade };
+const gDark = side === 'left'
+  ? { x1: W, y1: 0, x2: W - fade, y2: fade }
+  : { x1: fade, y1: -fade, x2: 0, y2: 0 };
+---
+{tuck ? (
+<svg class={`ribbon ribbon-sm sm-${side} sm-${edge} sm-tuck`} style={`--sm-w:${W}px;--sm-past:${past}px;--sm-lift:${lift}px`} width={W} height={(W + h) * 2} viewBox={`0 ${-(W + h)} ${W} ${(W + h) * 2}`} xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id={`${id}-l`} gradientUnits="userSpaceOnUse" {...gLight}><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient>
+    <linearGradient id={`${id}-d`} gradientUnits="userSpaceOnUse" {...gDark}><stop offset="0" stop-color="#4f8c3c"/><stop offset="1" stop-color="#356b2e"/></linearGradient>
+  </defs>
+  <polygon points={pts(tLight)} fill={`url(#${id}-l)`}/>
+  <polygon points={pts(tDark)} fill={`url(#${id}-d)`}/>
+</svg>
+) : (
+<svg class={`ribbon ribbon-sm sm-${side} sm-${edge}`} width={tip} height={half * 2} viewBox={`0 ${-half} ${tip} ${half * 2}`} xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id={`${id}-l`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient>
+    <linearGradient id={`${id}-d`} x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8c3c"/><stop offset="1" stop-color="#356b2e"/></linearGradient>
+  </defs>
+  <polygon points={pts(light)} fill={`url(#${id}-l)`}/>
+  <polygon points={pts(dark)} fill={`url(#${id}-d)`}/>
+</svg>
+)}

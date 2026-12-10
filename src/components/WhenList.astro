@@ -1,0 +1,17 @@
+---
+/* Heading on the left, checklist on the right. The long ribbon folds here. */
+import RibbonZ from './RibbonZ.astro';
+import RibbonSmall from './RibbonSmall.astro';
+interface Props { heading: string; items: string[]; id?: string }
+const { heading, items, id } = Astro.props;
+---
+<section class="when" id={id}>
+  <RibbonZ id="rib-when" foldX={530} foldY={380} tailEndX={1277.5} above={300} tailHeight={1750} />
+  <RibbonSmall side="left" id="rib-when-sm" />
+  <h2 class="h2">{heading}</h2>
+  <div class="list">
+    {items.map((item) => (
+      <div class="item"><i class="chev"></i><span>{item}</span></div>
+    ))}
+  </div>
+</section>

@@ -1,0 +1,42 @@
+---
+/* The Contact page: intro, contact details and a note for advisors on the left, the form card on the right. */
+import RibbonFold from './RibbonFold.astro';
+import RibbonSmall from './RibbonSmall.astro';
+import ContactForm from './ContactForm.astro';
+import { site, nav } from '../data/site';
+import type { Member } from '../data/team';
+interface Props {
+  title: string;
+  sub: string;
+  faces: Member[];
+  response: string;
+  advisors: { heading: string; text: string; link: string };
+  buttonLabel: string;
+}
+const { title, sub, faces, response, advisors, buttonLabel } = Astro.props;
+---
+<section class="cmain">
+  <RibbonFold side="right" class="rib-c" id="rib-c" />
+  <RibbonSmall side="right" id="rib-c-sm" edge="bottom" tuck />
+  <div>
+    <h1>{title}</h1>
+    <p class="sub">{sub}</p>
+    <div class="who">
+      <div class="faces">
+        {faces.map((m) => <img class="face" src={m.photo} alt="" width="512" height="512">)}
+      </div>
+      <p>{response}</p>
+    </div>
+    <div class="details">
+      <div><div class="lbl">Phone</div><div class="val"><a href={site.phoneHref}>{site.phone}</a></div></div>
+      <div><div class="lbl">Email</div><div class="val"><a href={site.emailHref}>{site.email}</a></div></div>
+      <div class="full"><div class="lbl">Mailing address</div><div class="val">{site.addressLines[0]}<br />{site.addressLines[1]}</div></div>
+    </div>
+    <div class="advnote">
+      <h2 class="h4">{advisors.heading}</h2>
+      <p>{advisors.text}</p>
+      <a class="lnk" href={nav.advisors}>{advisors.link}</a>
+    </div>
+  </div>
+  <ContactForm class="formcard" buttonLabel={buttonLabel} idPrefix="contact" />
+</section>

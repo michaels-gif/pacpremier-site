@@ -1,0 +1,135 @@
+---
+// For Advisors. Copy is word for word from design-source/for-advisors.html and moves to Sanity later.
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import OnPageLinks from '../components/OnPageLinks.astro';
+import Stake from '../components/Stake.astro';
+import TextSection from '../components/TextSection.astro';
+import CardGrid from '../components/CardGrid.astro';
+import WhenList from '../components/WhenList.astro';
+import Steps from '../components/Steps.astro';
+import Stand from '../components/Stand.astro';
+import CountList from '../components/CountList.astro';
+import AdvisorTrio from '../components/AdvisorTrio.astro';
+import Faq from '../components/Faq.astro';
+import ClosePhoto from '../components/ClosePhoto.astro';
+import { nav } from '../data/site';
+import { erik, brian, todd } from '../data/team';
+---
+<Base title="For Advisors | Pacific Premier Insurance Associates">
+  <Hero
+    title="An ally on the insurance side."
+    sub="We help protect the plan you’re building with your client, and we keep you in the loop from the first call."
+    primary={{ label: 'Introduce a client', href: nav.contact }}
+    link={{ label: 'How it works', href: '#how-it-works' }}
+  />
+
+  <OnPageLinks
+    text="If you’re a professional who works with clients that own real estate, this page is for you."
+    links={[
+      { label: 'Who we’re a good fit for', href: '#good-fit' },
+      { label: 'When to bring us in', href: '#when' },
+      { label: 'What happens after you introduce someone', href: '#how-it-works' },
+    ]}
+  />
+
+  <Stake
+    lines={[
+      { text: 'You’ve built a plan with your client.' },
+      { text: 'One loss that isn’t insured right can undo years of it.', bold: true },
+    ]}
+  />
+
+  <TextSection
+    heading="Why advisors bring us in"
+    paragraphs={[
+      { text: 'For most of the owners you work with, insurance grew one property and one agent at a time. A policy for each building, one for the business, one for the house. Each piece renews, and nobody looks at how they fit together. The worst gaps tend to sit where one policy ends and the next begins.' },
+      { lead: 'We work the way you do:', text: 'one advisor holding the whole picture, advice first. We stay on the insurance side and work alongside you, not around you.' },
+    ]}
+  />
+
+  <CardGrid
+    variant="fit"
+    id="good-fit"
+    heading="Who we’re a good fit for"
+    cards={[
+      { title: 'Real estate investors', text: 'Apartment portfolios, leased commercial buildings, and condo and HOA communities, often held across several entities and lenders.' },
+      { title: 'Businesses built on property', text: 'Self-storage, senior housing, small hotels, and companies that run on the real estate they own.' },
+      { title: 'Private clients with a lot to protect', text: 'Primary homes, second homes, vacation rentals, collections and personal umbrellas.' },
+    ]}
+  >
+    <p class="note">Mostly here in California. There’s no minimum size.</p>
+    <p class="note"><b>Not a fit:</b> anyone choosing on price alone, or who wants to split their insurance across several agents. We’re always competitive, but a cheaper policy is often a different policy.</p>
+  </CardGrid>
+
+  <WhenList
+    id="when"
+    heading="When to bring us in"
+    items={[
+      'They just got a non-renewal notice or a big increase at renewal.',
+      'Their agent retired, or they’re not sure who’s looking after their insurance anymore.',
+      'Their insurance is split across several agents, and they’re handling pieces of it themselves.',
+      'They’re buying a building or adding a property.',
+      'You’re reviewing their plan, and the risk and real estate side is the piece nobody owns.',
+    ]}
+  />
+
+  <Steps
+    id="how-it-works"
+    heading="What happens after you introduce someone"
+    steps={[
+      { title: 'You tell us about your client.', text: 'Call or email us directly. A few lines on who they are and what’s on their mind is plenty.' },
+      { title: 'You choose how involved you are.', text: 'Want to hear our plan before we reach out? We’ll walk you through it. Rather hand it off? We’ll take it from there.' },
+      { title: 'We ask for the whole picture.', text: 'Every declarations page, so we see all of it instead of one piece.' },
+      { title: 'We stay in touch.', text: 'With your client’s OK, we keep you posted and work alongside the plan you’re building with them.' },
+    ]}
+  />
+
+  <Stand
+    heading="Where we stand"
+    lead="We’re independent."
+    text="No insurance company owns us or tells us what to recommend. They earn our recommendation by doing right by our clients."
+  />
+
+  <CountList
+    heading="What you can count on"
+    rows={[
+      { big: '150+', lead: 'Trusted by 150+ professionals,', text: 'including property managers, fiduciaries and family offices, wealth managers, estate attorneys, private bankers, commercial real estate brokers and 1031 intermediaries.' },
+      { big: '60+', text: 'Combined years of experience.' },
+      { big: 'No minimum', text: 'Fit matters more to us than size.' },
+      { big: 'Our lane', text: 'We don’t manage money or give legal or tax advice. Your client’s plan stays yours.' },
+    ]}
+  />
+
+  <AdvisorTrio
+    heading="The advisors you’ll work with"
+    members={[brian, todd, erik]}
+    cta={{ label: 'Meet the team', href: `${nav.about}#team` }}
+  />
+
+  <Faq
+    wide
+    heading="Questions advisors ask"
+    items={[
+      { q: 'How do I introduce a client?', a: 'Call or email us directly at 858-386-4443 or hello@pacpremier.com. Or give your client our number and ask them to mention you.' },
+      { q: 'What kind of clients should I send you?' },
+      { q: 'Is there a minimum size?' },
+      { q: 'My client only needs help with one policy right now. Should I still send them?' },
+      { q: 'What will you need from my client?' },
+      { q: 'Will you keep me in the loop?' },
+      { q: 'Will you go around me or compete with what I do?' },
+      { q: 'Do you work with more than one insurance company?' },
+      { q: 'Will my client pay more with you?' },
+      { q: 'Who does my client call if they have a claim?' },
+      { q: 'I manage property for owners. Can you work with my team?' },
+      { q: 'Do you pay referral fees?' },
+    ]}
+  />
+
+  <ClosePhoto
+    heading="Introducing a client?"
+    text="Call or email us directly, and tell us how involved you’d like to be."
+    showContact
+    cta={{ label: 'Introduce a client', href: nav.contact }}
+  />
+</Base>

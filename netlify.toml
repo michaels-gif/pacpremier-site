@@ -1,0 +1,10 @@
+# How Netlify builds the site. Kept in the repository so the build settings
+# are the same for production and for every deploy preview.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # The version of Node the site is built and tested with
+  NODE_VERSION = "24"

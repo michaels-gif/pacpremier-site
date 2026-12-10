@@ -1,0 +1,16 @@
+---
+/* "What you can count on": rows with a big green figure on the left and a line of text on the right. */
+interface Props {
+  heading: string;
+  rows: { big: string; lead?: string; text: string }[];
+}
+const { heading, rows } = Astro.props;
+---
+<section class="count">
+  <h2 class="h2">{heading}</h2>
+  <div class="grid">
+    {rows.map((r) => (
+      <div><div class="big">{r.big}</div><div class="d">{r.lead && <b>{r.lead}</b>}{r.lead && ' '}{r.text}</div></div>
+    ))}
+  </div>
+</section>

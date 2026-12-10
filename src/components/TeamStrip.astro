@@ -1,0 +1,27 @@
+---
+/* Centered team row with a heading and a button. A folded ribbon enters from the left. */
+import RibbonFold from './RibbonFold.astro';
+import RibbonSmall from './RibbonSmall.astro';
+import type { Member } from '../data/team';
+interface Props {
+  heading: string;
+  cta: { label: string; href: string };
+  members: Member[];
+}
+const { heading, cta, members } = Astro.props;
+---
+<section class="team">
+  <RibbonFold side="left" class="rib-team" id="rib-team" />
+  <RibbonSmall side="left" id="rib-team-sm" />
+  <h2>{heading}</h2>
+  <a class="btn" href={cta.href}>{cta.label}</a>
+  <div class="people">
+    {members.map((m) => (
+      <div class="person">
+        <div class="avatar"><img src={m.photo} alt="" width="512" height="512" loading="lazy"></div>
+        <div class="n">{m.name}</div>
+        <div class="t">{m.title}</div>
+      </div>
+    ))}
+  </div>
+</section>

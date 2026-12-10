@@ -1,0 +1,19 @@
+---
+/* Questions list. Each question opens and closes; the first one starts open, as in the designs. */
+interface Props {
+  heading: string;
+  items: { q: string; a?: string }[];
+  /** Slightly wider answers (For Advisors) */
+  wide?: boolean;
+}
+const { heading, items, wide = false } = Astro.props;
+---
+<section class:list={['faq', { wide }]}>
+  <h2 class="h2">{heading}</h2>
+  {items.map((item, i) => (
+    <details class="qa" open={i === 0}>
+      <summary class="q">{item.q}</summary>
+      {item.a && <div class="a">{item.a}</div>}
+    </details>
+  ))}
+</section>

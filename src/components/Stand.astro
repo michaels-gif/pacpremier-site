@@ -1,0 +1,9 @@
+---
+/* "Where we stand": small heading and one large statement with a bold lead-in. */
+interface Props { heading: string; lead: string; text: string }
+const { heading, lead, text } = Astro.props;
+---
+<section class="standv3">
+  <h2 class="h3">{heading}</h2>
+  <div class="big"><b>{lead}</b> {text}</div>
+</section>
