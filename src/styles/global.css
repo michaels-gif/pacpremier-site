@@ -341,6 +341,11 @@ section{padding:56px var(--side)}
 .ribbon-sm.sm-left{left:0}
 .ribbon-sm.sm-right{right:0}
 .ribbon-sm.sm-bottom{top:auto;bottom:0;transform:translateY(50%)}
+/* tucked folds: placed from the card's edge, and stacked behind the card */
+.ribbon-sm.sm-tuck{top:calc(-1 * var(--sm-lift));z-index:1}
+.ribbon-sm.sm-tuck.sm-bottom{top:auto;bottom:var(--sm-lift);z-index:0}
+.ribbon-sm.sm-tuck.sm-left{left:calc(var(--side) + var(--sm-past) - var(--sm-w))}
+.ribbon-sm.sm-tuck.sm-right{right:calc(var(--side) + var(--sm-past) - var(--sm-w))}
 .band.photo{padding:64px 0 72px}
 .band .scroll{font-size:28px;margin-left:-140px}
 .standv3 .big{font-size:22px}
