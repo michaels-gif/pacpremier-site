@@ -1,0 +1,45 @@
+---
+/*
+  Half-size folded ribbon for the phone layout (below 1000px). Hidden on desktop.
+
+  It comes in from the screen edge, folds, and goes back out, centered on the top
+  edge of the section it is placed in (or the bottom edge with edge="bottom").
+  It is sized to stay inside the sections' padding so it never sits on text.
+
+  Ribbon rules (see CLAUDE.md): 45px thick here (half of the desktop 90px),
+  measured straight up and down, 45 degree pieces only, the fold is a real
+  90 degree turn, light pieces run parallel to the desktop light pieces.
+*/
+interface Props {
+  side: 'left' | 'right';
+  /** Unique id on the page, used for the gradients */
+  id: string;
+  /** How far the fold reaches in from the screen edge, in px. Keep it under 57. */
+  tip?: number;
+  /** Which edge of the section it is centered on */
+  edge?: 'top' | 'bottom';
+}
+const { side, id, tip = 48, edge = 'top' } = Astro.props;
+
+const h = 45 / 2; // half the thickness
+const reach = tip + 5; // run a little past the screen edge
+const half = h + tip; // drawing area above and below the section edge
+
+// y = 0 is the section edge. Left: light piece above, dark below. Right: the reverse,
+// so light pieces stay parallel on both sides, as on desktop.
+const light = side === 'left'
+  ? [[tip, -h], [tip, h], [-5, h - reach], [-5, -h - reach]]
+  : [[0, -h], [0, h], [reach, h + reach], [reach, -h + reach]];
+const dark = side === 'left'
+  ? [[tip, -h], [tip, h], [-5, h + reach], [-5, -h + reach]]
+  : [[0, -h], [0, h], [reach, h - reach], [reach, -h - reach]];
+const pts = (p: number[][]) => p.map(([x, y]) => `${x},${y}`).join(' ');
+---
+<svg class={`ribbon ribbon-sm sm-${side} sm-${edge}`} width={tip} height={half * 2} viewBox={`0 ${-half} ${tip} ${half * 2}`} xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id={`${id}-l`} x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient>
+    <linearGradient id={`${id}-d`} x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8c3c"/><stop offset="1" stop-color="#356b2e"/></linearGradient>
+  </defs>
+  <polygon points={pts(light)} fill={`url(#${id}-l)`}/>
+  <polygon points={pts(dark)} fill={`url(#${id}-d)`}/>
+</svg>

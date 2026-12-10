@@ -18,6 +18,22 @@ const { title, description } = Astro.props;
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 {description && <meta name="description" content={description}>}
+<script is:inline>
+/* Scale the 1232px desktop design to fit the window (1000px and wider, capped at 1440px).
+   Below 1000px the phone layout applies and nothing is scaled. See .page in global.css. */
+(function () {
+  var root = document.documentElement;
+  // Same test as the stylesheet's breakpoint, so the two can never disagree.
+  var desktop = window.matchMedia('(min-width:1000px)');
+  function fit() {
+    var w = root.clientWidth;
+    root.style.setProperty('--zoom', desktop.matches ? Math.min(w, 1440) / 1232 : 1);
+  }
+  fit();
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(root);
+})();
+</script>
 <link rel="preload" href="/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/fonts/poppins-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
 </head>

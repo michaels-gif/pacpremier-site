@@ -1,6 +1,7 @@
 ---
 /* Centered team row with a heading and a button. A folded ribbon enters from the left. */
 import RibbonFold from './RibbonFold.astro';
+import RibbonSmall from './RibbonSmall.astro';
 import type { Member } from '../data/team';
 interface Props {
   heading: string;
@@ -11,6 +12,7 @@ const { heading, cta, members } = Astro.props;
 ---
 <section class="team">
   <RibbonFold side="left" class="rib-team" id="rib-team" />
+  <RibbonSmall side="left" id="rib-team-sm" />
   <h2>{heading}</h2>
   <a class="btn" href={cta.href}>{cta.label}</a>
   <div class="people">

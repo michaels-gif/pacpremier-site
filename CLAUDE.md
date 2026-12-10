@@ -61,16 +61,30 @@ The design in `design-source/` is the source of truth. Match it on desktop and a
 
 **Type:** Poppins only, weights 300 to 700, loaded from `public/fonts/` (no Google Fonts call).
 
-**Layout:** side padding is `--pad: 133px` on desktop. One breakpoint: `max-width: 600px`.
-Every page must reflow cleanly at 600px and below.
+**Layout:** the desktop design is a 1232px canvas with side padding `--pad: 133px`.
+- From 1000px wide and up, the whole canvas scales to fit the window, up to 1440px
+  wide, then stays centered. Nothing is redrawn; it only gets smaller or larger.
+- One breakpoint: `max-width: 999px`. Below it the phone layout applies. The designers
+  drew that layout at 600px, so keep matching it there. On wider tablets the content
+  stays in a centered column (640px at most) and only the side margins grow.
+- Every page must reflow cleanly at 999px and below, with no sideways scrolling.
+
+**Header:** below 1000px, About Us and For Advisors move into a hamburger menu and
+"Get started" stays visible. The menu was added at Michael's request on Dec 10, 2026
+and is not in the designers' files yet.
 
 **Ribbons** (inline SVG, absolutely positioned). These rules must always hold:
-- One thickness everywhere: 90px, measured straight up and down at 45 degrees
+- One thickness per layout, measured straight up and down at 45 degrees: 90px on the
+  desktop canvas, 45px (half size) in the phone layout
 - 45 degree pieces only
 - Every fold is a real 90 degree turn
 - All light pieces parallel, all dark pieces parallel
 - They cross section edges and tuck behind cards using z-index
-- Hidden at 600px and below
+- In the phone layout (999px and below) the desktop ribbons are hidden. Half-size fold
+  ribbons take their place: each one comes in from the screen edge, is centered on a
+  section edge, and stays inside the sections' padding so it never sits on text.
+  These were added at Michael's request on Dec 10, 2026 and are not in the designers'
+  files yet
 - Anchor ribbons to section edges, not fixed pixel offsets, so copy changes do not push them out of line
 
 Never invent new colors, fonts, spacing scales, or ribbon shapes. If a request needs
@@ -103,7 +117,7 @@ Erik approved the change. If a request would affect them, stop and flag it.
    sentences on what to look at, for example:
    "Your preview is ready: [link]. The new hero is at the top of For Advisors. Send it to Erik when you're happy with it."
 6. Follow-up tweaks go on the same branch, so the same preview link updates.
-7. Before handing over the link, check the page at desktop width and at 600px, and confirm the ribbons follow the rules above.
+7. Before handing over the link, check the page at desktop width, at a tablet width (about 768px) and at 600px, and confirm the ribbons follow the rules above.
 
 ## Site basics (keep on every page)
 

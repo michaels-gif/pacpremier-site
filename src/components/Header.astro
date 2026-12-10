@@ -1,11 +1,38 @@
 ---
+/*
+  Site header. On desktop the links sit inline. In the phone layout (below 1000px)
+  About Us and For Advisors move into a panel opened by the hamburger button, and
+  "Get started" stays visible. The hamburger is not in the designers' files yet.
+*/
 import { site, nav } from '../data/site';
 ---
-<header class="site-header">
-  <a href={nav.home}><img src="/images/lockup_flat.png" alt={site.name} width="1537" height="343"></a>
+<header class="site-header" id="site-header">
+  <a class="logo" href={nav.home}><img src="/images/lockup_flat.png" alt={site.name} width="1537" height="343"></a>
   <nav aria-label="Main">
-    <a href={nav.about}>About Us</a>
-    <a href={nav.advisors}>For Advisors</a>
+    <div class="nav-links" id="nav-links">
+      <a href={nav.about}><i class="chev"></i>About Us</a>
+      <a href={nav.advisors}><i class="chev"></i>For Advisors</a>
+    </div>
     <a class="btn" href={nav.contact}>Get started</a>
+    <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+        <g class="bars"><path d="M2 5h18M2 11h18M2 17h18"/></g>
+        <g class="x"><path d="M4 4l14 14M18 4L4 18"/></g>
+      </svg>
+    </button>
   </nav>
 </header>
+<script is:inline>
+(function () {
+  var header = document.getElementById('site-header');
+  var button = header.querySelector('.menu-toggle');
+  function setOpen(open) {
+    header.classList.toggle('open', open);
+    button.setAttribute('aria-expanded', open ? 'true' : 'false');
+    button.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+  }
+  button.addEventListener('click', function () { setOpen(!header.classList.contains('open')); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  document.addEventListener('click', function (e) { if (!header.contains(e.target)) setOpen(false); });
+})();
+</script>

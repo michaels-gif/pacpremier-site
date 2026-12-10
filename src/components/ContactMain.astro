@@ -1,6 +1,7 @@
 ---
 /* The Contact page: intro, contact details and a note for advisors on the left, the form card on the right. */
 import RibbonFold from './RibbonFold.astro';
+import RibbonSmall from './RibbonSmall.astro';
 import ContactForm from './ContactForm.astro';
 import { site, nav } from '../data/site';
 import type { Member } from '../data/team';
@@ -16,6 +17,7 @@ const { title, sub, faces, response, advisors, buttonLabel } = Astro.props;
 ---
 <section class="cmain">
   <RibbonFold side="right" class="rib-c" id="rib-c" />
+  <RibbonSmall side="right" id="rib-c-sm" edge="bottom" />
   <div>
     <h1>{title}</h1>
     <p class="sub">{sub}</p>
