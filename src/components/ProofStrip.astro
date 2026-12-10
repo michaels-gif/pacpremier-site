@@ -2,15 +2,18 @@
 /* Proof strip under the home hero: one big number and the "partnering with" line. */
 interface Props {
   num: string;
-  /** Label under the number. May contain a <br>. */
+  /** Label under the number. A line break in the text becomes a line break on the page. */
   label: string;
-  /** Heading. Wrap the highlighted number in <span class="g">. */
   heading: string;
+  /** The part of the heading shown in green, e.g. "150+" */
+  highlight?: string;
   text: string;
 }
-const { num, label, heading, text } = Astro.props;
+const { num, label, heading, highlight, text } = Astro.props;
+const labelLines = label.split('\n');
+const at = highlight ? heading.indexOf(highlight) : -1;
 ---
 <div class="proof">
-  <div class="stat"><div class="num">{num}</div><div class="lbl" set:html={label} /></div>
-  <div class="trusted"><h2 class="h3" set:html={heading} /><p set:html={text} /></div>
+  <div class="stat"><div class="num">{num}</div><div class="lbl">{labelLines.map((line, i) => <>{i > 0 && <br>}{line}</>)}</div></div>
+  <div class="trusted"><h2 class="h3">{at < 0 ? heading : <>{heading.slice(0, at)}<span class="g">{highlight}</span>{heading.slice(at + highlight!.length)}</>}</h2><p>{text}</p></div>
 </div>

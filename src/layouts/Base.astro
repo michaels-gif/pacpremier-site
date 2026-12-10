@@ -3,13 +3,24 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 
+import { getSettings } from '../lib/content';
+
 interface Props {
   /** Full page title, e.g. "About Us | Pacific Premier Insurance Associates" */
   title: string;
-  /** Meta description. Comes from Sanity later; left out until the copy exists. */
+  /** Description for search results and link previews. Left out until it is written in Sanity. */
   description?: string;
+  /** Picture for link previews. Falls back to the default in Sanity's site settings. */
+  shareImage?: string;
 }
-const { title, description } = Astro.props;
+const { title, description, shareImage } = Astro.props;
+const site = await getSettings();
+
+// Link previews need full addresses. Netlify tells the build its own address.
+const origin = process.env.DEPLOY_PRIME_URL || process.env.URL || Astro.site?.origin;
+const pageUrl = origin ? new URL(Astro.url.pathname, origin).href : undefined;
+const image = shareImage ?? site.shareImage;
+const imageUrl = origin && image ? new URL(image, origin).href : undefined;
 ---
 <!doctype html>
 <html lang="en">
@@ -18,6 +29,12 @@ const { title, description } = Astro.props;
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 {description && <meta name="description" content={description}>}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content={site.name}>
+<meta property="og:title" content={title}>
+{description && <meta property="og:description" content={description}>}
+{pageUrl && <meta property="og:url" content={pageUrl}>}
+{imageUrl && <meta property="og:image" content={imageUrl}>}
 <script is:inline>
 /* Scale the 1232px desktop design to fit the window (1000px and wider, capped at 1440px).
    Below 1000px the phone layout applies and nothing is scaled. See .page in global.css. */

@@ -2,7 +2,7 @@
 /* Closing photo banner: heading, a line of text, optional phone and email line, and a button. A folded ribbon enters from the right. */
 import RibbonFold from './RibbonFold.astro';
 import RibbonSmall from './RibbonSmall.astro';
-import { site } from '../data/site';
+import { getSettings } from '../lib/content';
 interface Props {
   heading: string;
   text: string;
@@ -13,6 +13,7 @@ interface Props {
   photo?: 'apts' | 'coast';
 }
 const { heading, text, showContact = false, cta, photo = 'apts' } = Astro.props;
+const site = await getSettings();
 ---
 <section class:list={['close', 'photo', { coast: photo === 'coast' }]}>
   <RibbonFold side="right" class="rib-adv" id="rib-close" top={-160} />

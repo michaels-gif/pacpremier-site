@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 
-// Static site. No integrations yet (Sanity, sitemap and Netlify come later).
+// Static site. Content is read from Sanity when the site is built (see src/lib/sanity.ts).
 export default defineConfig({
   output: 'static',
   server: { port: 4321 },

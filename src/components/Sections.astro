@@ -1,0 +1,70 @@
+---
+/*
+  Draws a page's sections in the order they are listed in Sanity.
+  Each approved section type in the Studio (studio/schemaTypes/sections.ts) has one
+  component here. A new design means a new entry in both places.
+*/
+import type { Section } from '../lib/content';
+import AdvisorTrio from './AdvisorTrio.astro';
+import AdvisorsTeaser from './AdvisorsTeaser.astro';
+import Band from './Band.astro';
+import CardGrid from './CardGrid.astro';
+import ClosePhoto from './ClosePhoto.astro';
+import ContactBanner from './ContactBanner.astro';
+import ContactMain from './ContactMain.astro';
+import CountList from './CountList.astro';
+import Faq from './Faq.astro';
+import Hero from './Hero.astro';
+import Leaders from './Leaders.astro';
+import OnPageLinks from './OnPageLinks.astro';
+import PhotoStatement from './PhotoStatement.astro';
+import ProofStrip from './ProofStrip.astro';
+import Review360 from './Review360.astro';
+import Stake from './Stake.astro';
+import Stand from './Stand.astro';
+import Steps from './Steps.astro';
+import Story from './Story.astro';
+import TeamStrip from './TeamStrip.astro';
+import TextSection from './TextSection.astro';
+import TwoWays from './TwoWays.astro';
+import WhenList from './WhenList.astro';
+
+interface Props { sections: Section[] }
+const { sections } = Astro.props;
+
+const known = [
+  'hero', 'proofStrip', 'stake', 'twoWays', 'photoStatement', 'teamStrip', 'band', 'stand', 'cardGrid',
+  'review360', 'advisorsTeaser', 'faq', 'contactBanner', 'onPageLinks', 'textSection', 'whenList', 'steps',
+  'countList', 'advisorTrio', 'closePhoto', 'story', 'leaders', 'contactMain',
+];
+for (const s of sections) {
+  if (!known.includes(s._type)) throw new Error(`The page uses a section type the website does not have: "${s._type}"`);
+}
+---
+{sections.map((s) => (
+  <>
+    {s._type === 'hero' && <Hero title={s.title} sub={s.sub} primary={s.primary} link={s.link} variant={s.layout === 'about' ? 'about-hero' : undefined} />}
+    {s._type === 'proofStrip' && <ProofStrip num={s.num} label={s.label} heading={s.heading} highlight={s.highlight} text={s.text} />}
+    {s._type === 'stake' && <Stake lines={s.lines} wrap={s.wrap === true} />}
+    {s._type === 'twoWays' && <TwoWays title={s.title} items={s.items} answerLabel={s.answerLabel} answer={s.answer} />}
+    {s._type === 'photoStatement' && <PhotoStatement lines={s.lines} />}
+    {s._type === 'teamStrip' && <TeamStrip heading={s.heading} cta={s.cta} members={s.members} />}
+    {s._type === 'band' && <Band heading={s.heading} items={s.items} />}
+    {s._type === 'stand' && <Stand heading={s.heading} lead={s.lead} text={s.text} />}
+    {s._type === 'cardGrid' && <CardGrid heading={s.heading} cards={s.cards} variant={s.layout === 'fit' || s.layout === 'values' ? s.layout : undefined} id={s.anchor} notes={s.notes} />}
+    {s._type === 'review360' && <Review360 heading={s.heading} pains={s.pains} solution={s.solution} cta={s.cta} />}
+    {s._type === 'advisorsTeaser' && <AdvisorsTeaser heading={s.heading} kicker={s.kicker} subheading={s.subheading} paragraphs={s.paragraphs} cta={s.cta} />}
+    {s._type === 'faq' && <Faq heading={s.heading} items={s.items} wide={s.wide === true} />}
+    {s._type === 'contactBanner' && <ContactBanner heading={s.heading} buttonLabel={s.buttonLabel} />}
+    {s._type === 'onPageLinks' && <OnPageLinks text={s.text} links={s.links} />}
+    {s._type === 'textSection' && <TextSection heading={s.heading} paragraphs={s.paragraphs} />}
+    {s._type === 'whenList' && <WhenList heading={s.heading} items={s.items} id={s.anchor} />}
+    {s._type === 'steps' && <Steps heading={s.heading} steps={s.steps} id={s.anchor} />}
+    {s._type === 'countList' && <CountList heading={s.heading} rows={s.rows} />}
+    {s._type === 'advisorTrio' && <AdvisorTrio heading={s.heading} members={s.members} cta={s.cta} />}
+    {s._type === 'closePhoto' && <ClosePhoto heading={s.heading} text={s.text} showContact={s.showContact === true} cta={s.cta} photo={s.photo === 'coast' ? 'coast' : 'apts'} />}
+    {s._type === 'story' && <Story heading={s.heading} paragraphs={s.paragraphs} />}
+    {s._type === 'leaders' && <Leaders id={s.anchor} heading={s.heading} sub={s.sub} leaders={s.leaders} moreHeading={s.moreHeading} more={s.more} />}
+    {s._type === 'contactMain' && <ContactMain title={s.title} sub={s.sub} faces={s.faces} response={s.response} advisors={{ heading: s.advisorsHeading, text: s.advisorsText, link: s.advisorsLink }} buttonLabel={s.buttonLabel} />}
+  </>
+))}
