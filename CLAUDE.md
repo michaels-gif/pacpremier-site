@@ -31,7 +31,8 @@ Looking at files and the current site to prepare the plan is fine without approv
 - **Astro** for the site (static output, no client-side framework unless a component truly needs it)
 - **Sanity** for content (copy, images, team members, FAQ, SEO fields). Studio lives in `studio/`
 - **Netlify** for hosting, deploy previews, and the contact form
-- **GitHub** for code. `main` is production. Only Michael merges to `main`
+- **GitHub** for code. `main` is production. Michael is the repository admin: he approves
+  pull requests, and only he decides what goes into `main`
 
 ## Repo layout
 
@@ -119,6 +120,11 @@ Erik approved the change. If a request would affect them, stop and flag it.
 
 1. Always work on a new branch named for the request (e.g. `design/advisors-hero`). Never commit to `main`.
 2. Never merge, rebase onto, or force-push `main`.
+   **One exception, for Michael only:** when Michael himself asks for it in the
+   conversation ("merge to main"), merge the branch into `main` and push, with no pull
+   request. This still needs his explicit yes each time; an approval to build something
+   is not an approval to merge it. Everyone else's work always goes through a pull
+   request that Michael approves. Never rebase or force-push `main`, for anyone.
 3. Push the branch and open a pull request with a short plain-English summary: what changed, which pages, anything that needs Erik's eye.
 4. New or changed copy goes into Sanity as a **draft**. Never publish in Sanity.
 5. End every request by replying with the Netlify deploy preview link and one or two
