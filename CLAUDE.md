@@ -132,6 +132,18 @@ Erik approved the change. If a request would affect them, stop and flag it.
    "Your preview is ready: [link]. The new hero is at the top of For Advisors. Send it to Erik when you're happy with it."
 6. Follow-up tweaks go on the same branch, so the same preview link updates.
 7. Before handing over the link, check the page at desktop width, at a tablet width (about 768px) and at 600px, and confirm the ribbons follow the rules above.
+8. **The standing preview.** The branch `preview` is published at
+   https://preview--pacpremier-site.netlify.app and shows the latest Sanity drafts.
+   Search engines are told not to list it.
+   - It is always a copy of `main`. After every merge to `main`, merge `main` into
+     `preview` and push. Never do work on `preview`, and never force-push it.
+   - It does not refresh by itself. After writing a draft in Sanity, or when someone
+     asks ("refresh the preview"), push an empty commit to `preview`, wait for
+     Netlify, and check the page before sharing the link.
+   - A change to words or pictures only (no code) needs no new branch or pull
+     request: after the plan is approved, write the draft in Sanity, refresh the
+     preview, and reply with the preview link and which item to publish. Publishing
+     stays with the person who asked.
 
 ## Site basics (keep on every page)
 

@@ -15,6 +15,9 @@ const token = process.env.SANITY_READ_TOKEN;
 // Netlify sets CONTEXT to "production" for the live site.
 const isLiveSite = process.env.CONTEXT === 'production';
 
+/** True for Netlify preview addresses (pull request previews and the standing preview branch). */
+export const isPreviewSite = Boolean(process.env.CONTEXT) && !isLiveSite;
+
 /** True when this build shows drafts (preview links and local previews with a key). */
 export const showingDrafts = Boolean(token) && !isLiveSite;
 

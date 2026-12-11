@@ -8,6 +8,7 @@ Pac Premier main website
 
 ## How content reaches the site
 - The live site (`main` on Netlify) reads **published** content only. If something required is not published, the build stops and the previous version stays live.
+- The standing preview at https://preview--pacpremier-site.netlify.app (branch `preview`) shows the latest drafts. It refreshes when a commit is pushed to that branch; see `CLAUDE.md`.
 - Preview links read **drafts** as well. This needs a read-only Sanity key stored in Netlify as `SANITY_READ_TOKEN`. The key is never stored in this repository.
 - Team photos and share images are copied into the site when it builds, so visitors only load files from the site's own address.
 
