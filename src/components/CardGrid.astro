@@ -3,15 +3,16 @@
   Gray section of white cards. Three across by default.
   variant "fit": heading above, notes below (For Advisors).
   variant "values": two across with a heading (About Us).
-  Notes go in the default slot as <p class="note">.
+  Notes sit under the cards; a note can start with a bold lead-in.
 */
 interface Props {
   heading?: string;
   cards: { title: string; text: string }[];
   variant?: 'fit' | 'values';
   id?: string;
+  notes?: { lead?: string; text: string }[];
 }
-const { heading, cards, variant, id } = Astro.props;
+const { heading, cards, variant, id, notes = [] } = Astro.props;
 ---
 <section class:list={['gray', 'fence', variant]} id={id}>
   {heading && <h2 class="h2">{heading}</h2>}
@@ -20,5 +21,5 @@ const { heading, cards, variant, id } = Astro.props;
       <div class="card"><h3>{c.title}</h3><p>{c.text}</p></div>
     ))}
   </div>
-  <slot />
+  {notes.map((n) => <p class="note">{n.lead && <><b>{n.lead}</b>{' '}</>}{n.text}</p>)}
 </section>

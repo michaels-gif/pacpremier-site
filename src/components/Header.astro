@@ -4,16 +4,17 @@
   About Us and For Advisors move into a panel opened by the hamburger button, and
   "Get started" stays visible. The hamburger is not in the designers' files yet.
 */
-import { site, nav } from '../data/site';
+import { getSettings, nav } from '../lib/content';
+const site = await getSettings();
 ---
 <header class="site-header" id="site-header">
   <a class="logo" href={nav.home}><img src="/images/lockup_flat.png" alt={site.name} width="1537" height="343"></a>
   <nav aria-label="Main">
     <div class="nav-links" id="nav-links">
-      <a href={nav.about}><i class="chev"></i>About Us</a>
-      <a href={nav.advisors}><i class="chev"></i>For Advisors</a>
+      <a href={nav.about}><i class="chev"></i>{site.labels.about}</a>
+      <a href={nav.advisors}><i class="chev"></i>{site.labels.advisors}</a>
     </div>
-    <a class="btn" href={nav.contact}>Get started</a>
+    <a class="btn" href={nav.contact}>{site.labels.headerButton}</a>
     <button class="menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav-links">
       <svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
         <g class="bars"><path d="M2 5h18M2 11h18M2 17h18"/></g>

@@ -4,13 +4,31 @@
     {
       "name": "site",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
+      "port": 4321
+    },
+    {
+      "name": "site-drafts",
+      "runtimeExecutable": "sh",
+      "runtimeArgs": [
+        "-c",
+        "cd studio && SITE_CMD=dev DO_NOT_TRACK=1 npx sanity exec scripts/local.ts --with-user-token"
+      ],
       "port": 4321
     },
     {
       "name": "design-source",
       "runtimeExecutable": "python3",
-      "runtimeArgs": ["-m", "http.server", "4322", "--directory", "design-source"],
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "4322",
+        "--directory",
+        "design-source"
+      ],
       "port": 4322
     }
   ]

@@ -1,5 +1,6 @@
 ---
-import { site, nav } from '../data/site';
+import { getSettings, nav } from '../lib/content';
+const site = await getSettings();
 ---
 <footer>
   <div class="site-footer">
@@ -9,21 +10,21 @@ import { site, nav } from '../data/site';
         <p>{site.tagline}</p>
       </div>
       <div>
-        <div class="fh">Pages</div>
-        <a href={nav.home}>Home</a>
-        <a href={nav.about}>About Us</a>
-        <a href={nav.advisors}>For Advisors</a>
-        <a href={nav.contact}>Contact</a>
+        <div class="fh">{site.labels.footerPages}</div>
+        <a href={nav.home}>{site.labels.home}</a>
+        <a href={nav.about}>{site.labels.about}</a>
+        <a href={nav.advisors}>{site.labels.advisors}</a>
+        <a href={nav.contact}>{site.labels.contact}</a>
       </div>
       <div>
-        <div class="fh">Contact</div>
+        <div class="fh">{site.labels.footerContact}</div>
         <a href={site.phoneHref}>{site.phone}</a>
         <a href={site.emailHref}>{site.email}</a>
-        <p>{site.addressLines[0]}<br>{site.addressLines[1]}</p>
+        <p>{site.addressLines.map((line, i) => <>{i > 0 && <br>}{line}</>)}</p>
       </div>
     </div>
     {/* Compliance text. Do not change without Erik's approval. The Privacy Policy page does not exist yet, so the link has no destination. */}
-    <div class="flegal">{site.copyright} · {site.license} · <a class="inl">Privacy Policy</a><br>{site.disclaimer}</div>
+    <div class="flegal">{site.copyright} · {site.license} · <a class="inl">{site.labels.privacy}</a><br>{site.disclaimer}</div>
   </div>
   <div class="footer-bar"></div>
 </footer>

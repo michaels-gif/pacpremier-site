@@ -3,8 +3,8 @@
 import RibbonFold from './RibbonFold.astro';
 import RibbonSmall from './RibbonSmall.astro';
 import ContactForm from './ContactForm.astro';
-import { site, nav } from '../data/site';
-import type { Member } from '../data/team';
+import { getSettings, nav } from '../lib/content';
+import type { Member } from '../lib/content';
 interface Props {
   title: string;
   sub: string;
@@ -14,6 +14,7 @@ interface Props {
   buttonLabel: string;
 }
 const { title, sub, faces, response, advisors, buttonLabel } = Astro.props;
+const site = await getSettings();
 ---
 <section class="cmain">
   <RibbonFold side="right" class="rib-c" id="rib-c" />
@@ -28,9 +29,9 @@ const { title, sub, faces, response, advisors, buttonLabel } = Astro.props;
       <p>{response}</p>
     </div>
     <div class="details">
-      <div><div class="lbl">Phone</div><div class="val"><a href={site.phoneHref}>{site.phone}</a></div></div>
-      <div><div class="lbl">Email</div><div class="val"><a href={site.emailHref}>{site.email}</a></div></div>
-      <div class="full"><div class="lbl">Mailing address</div><div class="val">{site.addressLines[0]}<br />{site.addressLines[1]}</div></div>
+      <div><div class="lbl">{site.labels.phone}</div><div class="val"><a href={site.phoneHref}>{site.phone}</a></div></div>
+      <div><div class="lbl">{site.labels.email}</div><div class="val"><a href={site.emailHref}>{site.email}</a></div></div>
+      <div class="full"><div class="lbl">{site.labels.address}</div><div class="val">{site.addressLines.map((line, i) => <>{i > 0 && <br>}{line}</>)}</div></div>
     </div>
     <div class="advnote">
       <h2 class="h4">{advisors.heading}</h2>
