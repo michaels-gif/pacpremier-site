@@ -43,7 +43,7 @@ for (const s of sections) {
 ---
 {sections.map((s) => (
   <>
-    {s._type === 'hero' && <Hero title={s.title} sub={s.sub} primary={s.primary} link={s.link} variant={s.layout === 'about' ? 'about-hero' : undefined} />}
+    {s._type === 'hero' && <Hero title={s.title} sub={s.sub} primary={s.primary} link={s.link} variant={s.layout === 'about' ? 'about-hero' : undefined} showRing={s.showRing !== false} />}
     {s._type === 'proofStrip' && <ProofStrip num={s.num} label={s.label} heading={s.heading} highlight={s.highlight} text={s.text} />}
     {s._type === 'stake' && <Stake lines={s.lines} wrap={s.wrap === true} />}
     {s._type === 'twoWays' && <TwoWays title={s.title} items={s.items} answerLabel={s.answerLabel} answer={s.answer} />}

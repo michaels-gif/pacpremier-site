@@ -1,5 +1,5 @@
 ---
-/* Page hero: big headline, intro line, button, optional text link, and the 3D ring. */
+/* Page hero: big headline, intro line, button, optional text link, and the 3D ring (can be switched off per page). */
 interface Link { label: string; href: string }
 interface Props {
   title: string;
@@ -8,10 +8,12 @@ interface Props {
   link?: Link;
   /** Extra class for a page-specific variant, e.g. "about-hero" */
   variant?: string;
+  /** Show the 3D ring on the right. On unless the page switches it off. */
+  showRing?: boolean;
 }
-const { title, sub, primary, link, variant } = Astro.props;
+const { title, sub, primary, link, variant, showRing = true } = Astro.props;
 ---
-<section class:list={['hero', variant]}>
+<section class:list={['hero', variant, !showRing && 'no-ring']}>
   <div class="copy">
     <h1>{title}</h1>
     <p class="sub">{sub}</p>
@@ -20,5 +22,5 @@ const { title, sub, primary, link, variant } = Astro.props;
       {link && <a class="textlink" href={link.href}>{link.label}</a>}
     </div>
   </div>
-  <img src="/images/ring3d.png" alt="" width="1014" height="1044">
+  {showRing && <img src="/images/ring3d.png" alt="" width="1014" height="1044">}
 </section>

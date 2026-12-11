@@ -64,6 +64,7 @@ export const sections = [
         options: {list: [{title: 'Standard', value: 'standard'}, {title: 'About Us', value: 'about'}], layout: 'radio'},
         initialValue: 'standard',
       }),
+      defineField({name: 'showRing', title: 'Show the 3D ring', type: 'boolean', initialValue: true}),
     ],
     'title',
   ),
