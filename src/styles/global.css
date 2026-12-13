@@ -271,11 +271,12 @@ p{color:var(--body)}
 .close.photo.coast{background-image:url(/images/bg/coast.jpg);background-position:center 55%}
 
 /* ===== Contact page ===== */
-/* The ribbon is clipped at the sides and bottom only: its dark piece runs up past
-   the top of the section (through the empty space beside the header) and off the
-   screen edge, instead of being chopped flat on wide windows. The designers' file
-   clips all four sides; this is the one deliberate difference. */
-.cmain{position:relative;overflow:visible;clip-path:inset(-2000px 0 0 0);display:grid;grid-template-columns:1fr 480px;gap:70px;align-items:start;padding:64px var(--pad) 110px}
+/* The ribbon is not clipped to this section: on wide windows its dark piece runs up
+   through the empty space beside the header, and its light piece down beside the
+   footer, and both leave off the screen edge instead of being chopped flat.
+   (.page still clips sideways.) The designers' file clips the section; this is
+   the one deliberate difference. */
+.cmain{position:relative;overflow:visible;display:grid;grid-template-columns:1fr 480px;gap:70px;align-items:start;padding:64px var(--pad) 110px}
 .cmain>*:not(.ribbon){position:relative;z-index:1}
 .cmain h1{white-space:nowrap;font-weight:700;font-size:46px;line-height:1.05;letter-spacing:-.015em;margin-bottom:20px}
 .cmain .sub{font-size:24px;line-height:1.4;color:var(--ink);margin-bottom:28px}
@@ -464,7 +465,7 @@ section{padding:56px var(--side)}
 
 /* Contact (designers' phone layout, Dec 13): one column; headline, then the form,
    then phone, email and address, then the advisors box */
-.cmain{grid-template-columns:minmax(0,1fr);gap:0;padding:24px var(--side) 56px;overflow:visible;clip-path:none}
+.cmain{grid-template-columns:minmax(0,1fr);gap:0;padding:24px var(--side) 56px}
 .cmain>.cintro{display:contents}
 .cmain h1{white-space:normal;font-size:36px;margin-bottom:12px}
 .cmain .sub{font-size:19px;margin-bottom:22px}
