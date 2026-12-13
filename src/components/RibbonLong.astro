@@ -1,0 +1,64 @@
+---
+/*
+  The long desktop ribbons, copied exactly from the designers' Dec 13 files
+  (polygon points, viewBox, gradients and top offsets). Do not redraw or tidy them:
+  replace them from design-source/ when the designers send new ones.
+
+  They are drawn for a 1440px-wide page and pinned to the content column with
+  left: var(--gut) (see the wide layout block in global.css). Hidden in the phone layout.
+
+    home-360        Home, 360 Review: comes in from the top left behind the cards above,
+                    folds to the right of the heading, leaves off the bottom right.
+                    Three layers so each piece sits at its own depth (rb, rf, rt).
+    advisors-fit    For Advisors, "Who we're a good fit for": comes in from the top left,
+                    folds under the cards and leaves off the bottom right, tucked
+                    under the section that follows.
+    about-values    About Us, "How we work": comes in at the top right, folds on the
+                    right, and comes back down to the left behind the leadership section.
+
+  Ribbon rules (see CLAUDE.md): 90px thick measured straight up and down, 45 degree
+  pieces only, every fold a real 90 degree turn, light pieces parallel, dark pieces parallel.
+*/
+interface Props { name: 'home-360' | 'advisors-fit' | 'about-values' }
+const { name } = Astro.props;
+---
+{name === 'home-360' && (
+  <>
+    <svg class="ribbon rb" style="top:-380px" width="1440" height="980" viewBox="0 -380 1440 980" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs><linearGradient id="zbLa" x1="0" y1="0" x2="1" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(565 0 0 655 -60 -435)"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient></defs>
+      <polygon points="-960,-1335 505,130 505,220 -960,-1245" fill="url(#zbLa)"/>
+    </svg>
+    <svg class="ribbon rf" style="top:-380px" width="1440" height="980" viewBox="0 -380 1440 980" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs><linearGradient id="zfD" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8c3c"/><stop offset="1" stop-color="#356b2e"/></linearGradient><filter id="zfsh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#1d3a14" flood-opacity=".30"/></filter></defs>
+      <polygon points="505,220 365,360 365,270 505,130" fill="url(#zfD)" filter="url(#zfsh)"/>
+    </svg>
+    <svg class="ribbon rt" style="top:-380px" width="1440" height="2100" viewBox="0 -380 1440 2100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <defs><linearGradient id="ztLc" x1="0" y1="0" x2="1" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1135 0 0 1225 365 270)"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient></defs>
+      <polygon points="365,360 2400,2395 2400,2305 365,270" fill="url(#ztLc)"/>
+    </svg>
+  </>
+)}
+{name === 'advisors-fit' && (
+  <svg class="ribbon rb" style="top:-60px" width="1440" height="2000" viewBox="0 -60 1440 2000" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="zLa" x1="0" y1="0" x2="1" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(555 0 0 645 -60 -38)"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient>
+      <linearGradient id="zLc" x1="0" y1="0" x2="1" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1095 0 0 1185 405 607)"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient>
+      <linearGradient id="zD" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8c3c"/><stop offset="1" stop-color="#356b2e"/></linearGradient>
+      <filter id="zsh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#1d3a14" flood-opacity=".30"/></filter>
+    </defs>
+    <polygon points="-960,-938 495,517 495,607 -960,-848" fill="url(#zLa)"/>
+    <polygon points="405,607 2400,2602 2400,2692 405,697" fill="url(#zLc)"/>
+    <polygon points="495,517 405,607 405,697 495,607" fill="url(#zD)" filter="url(#zsh)"/>
+  </svg>
+)}
+{name === 'about-values' && (
+  <svg class="ribbon rb" style="top:-120px" width="1440" height="1000" viewBox="0 -120 1440 1000" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <defs>
+      <linearGradient id="hL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient>
+      <linearGradient id="hD" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8c3c"/><stop offset="1" stop-color="#356b2e"/></linearGradient>
+      <filter id="hsh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#1d3a14" flood-opacity=".30"/></filter>
+    </defs>
+    <polygon points="1009,-110 1391,272 1391,362 1009,-20" fill="url(#hL)"/>
+    <polygon points="1391,272 883,780 883,870 1391,362" fill="url(#hD)" filter="url(#hsh)"/>
+  </svg>
+)}

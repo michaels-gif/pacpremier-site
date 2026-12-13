@@ -61,7 +61,14 @@ export const sections = [
         name: 'layout',
         title: 'Layout',
         type: 'string',
-        options: {list: [{title: 'Standard', value: 'standard'}, {title: 'About Us', value: 'about'}], layout: 'radio'},
+        options: {
+          list: [
+            {title: 'Standard', value: 'standard'},
+            {title: 'About Us', value: 'about'},
+            {title: 'Photo on the right (jump links from the next section sit under the buttons)', value: 'photo'},
+          ],
+          layout: 'radio',
+        },
         initialValue: 'standard',
       }),
       defineField({name: 'showRing', title: 'Show the 3D ring', type: 'boolean', initialValue: true}),
@@ -192,7 +199,12 @@ export const sections = [
     defineField({name: 'paragraphs', title: 'Paragraphs', type: 'array', of: [leadText('Paragraph')], validation: (r) => r.required().min(1)}),
   ]),
 
-  section('whenList', 'Checklist', [headingField(), anchorField, linesField('items', 'Items')]),
+  section('whenList', 'Checklist', [
+    headingField(),
+    anchorField,
+    linesField('items', 'Items'),
+    defineField({name: 'cta', title: 'Button under the list (optional)', type: 'link'}),
+  ]),
 
   section('steps', 'Numbered steps', [
     headingField(),
