@@ -36,15 +36,18 @@ const imageUrl = origin && image ? new URL(image, origin).href : undefined;
 {pageUrl && <meta property="og:url" content={pageUrl}>}
 {imageUrl && <meta property="og:image" content={imageUrl}>}
 <script is:inline>
-/* Scale the 1232px desktop design to fit the window (1000px and wider, capped at 1440px).
-   Below 1000px the phone layout applies and nothing is scaled. See .page in global.css. */
+/* Desktop is the designers' wide layout (Dec 13): it needs at least 1232px.
+   Between 1000px and 1231px the whole page is scaled down to fit the window, so
+   nothing scrolls sideways. From 1232px up nothing is scaled: bands run full width
+   and the content stays in a centered 1200px column. Below 1000px the phone layout
+   applies and nothing is scaled. See .page in global.css. */
 (function () {
   var root = document.documentElement;
   // Same test as the stylesheet's breakpoint, so the two can never disagree.
   var desktop = window.matchMedia('(min-width:1000px)');
   function fit() {
     var w = root.clientWidth;
-    root.style.setProperty('--zoom', desktop.matches ? Math.min(w, 1440) / 1232 : 1);
+    root.style.setProperty('--zoom', desktop.matches && w < 1232 ? w / 1232 : 1);
   }
   fit();
   window.addEventListener('resize', fit);
