@@ -122,8 +122,17 @@ p{color:var(--body)}
 
 /* band of coverage types */
 .band{background:linear-gradient(100deg,#86bd4c 0%,#6aa744 35%,#468a3a 70%,#2f7a32 100%);color:#fff;padding:78px 0 86px;text-align:center;overflow:hidden}
-.band .scroll{white-space:nowrap;font-weight:300;font-size:46px;line-height:1.2;margin-left:-318px}
+.band .scroll{white-space:nowrap;font-weight:300;font-size:46px;line-height:1.2;overflow:hidden}
+/* The list scrolls right to left in a continuous loop (copied from the designers' index.html).
+   The items are written twice (second copy hidden from screen readers) so the loop has no seam. */
+.band .scroll .track{display:flex;width:max-content;animation:bandscroll 60s linear infinite}
+.band .scroll .set{display:flex;flex:none;align-items:center}
 .band .scroll span{margin:0 26px}
+.band .scroll i{font-style:normal}
+@keyframes bandscroll{to{transform:translateX(-50%)}}
+/* Visitors who have "reduce motion" turned on get the same list standing still, wrapped and centered */
+@media (prefers-reduced-motion:reduce){.band .scroll{white-space:normal;padding:0 24px;line-height:1.5}.band .scroll .track{display:block;width:auto;animation:none}.band .scroll .set{display:block}.band .scroll .set+.set,.band .scroll .set i:last-child{display:none}.band .scroll span{margin:0 14px}}
+@media (prefers-reduced-motion:reduce) and (max-width:999px){.band .scroll{font-size:21px}}
 .band.photo{background-image:url(/images/bg/apts.jpg);background-position:center 62%;padding:112px 0 120px}
 .band.photo:before{background:linear-gradient(100deg,rgba(134,189,76,.80) 0%,rgba(106,167,68,.84) 35%,rgba(70,138,58,.88) 70%,rgba(47,122,50,.93) 100%)}
 .band .h2{color:#fff;margin-bottom:34px}
@@ -400,7 +409,7 @@ section{padding:56px var(--side)}
    and it is stacked behind the cards of the section above */
 .ribbon-sm.sm-z{top:calc(var(--z-drop) - var(--z-up));left:calc(100% - var(--side) + var(--z-out) - var(--z-arm));transform:none;z-index:1}
 .band.photo{padding:64px 0 72px}
-.band .scroll{font-size:28px;margin-left:-140px}
+.band .scroll{font-size:28px}
 .standv3 .big{font-size:22px}
 .fence .cards{grid-template-columns:1fr;gap:16px}
 /* the strip on the right is kept clear of text for the long phone ribbon */
@@ -429,9 +438,9 @@ section{padding:56px var(--side)}
 .onpage .links{flex-direction:column;gap:12px}
 .why{padding:56px var(--side)}
 .why p{font-size:17px}
-.fit{padding-bottom:56px}
+.fit{padding-bottom:101px} /* room for the phone chevron centered on the gray/white edge */
 .fit .note{margin-left:0;max-width:none}
-.when{display:block;padding:56px var(--side)}
+.when{display:block;padding:108px var(--side) 56px}
 .when .h2{max-width:none}
 .when .list{margin-top:24px}
 .when .item{font-size:17px}
@@ -443,8 +452,8 @@ section{padding:56px var(--side)}
 .close p{font-size:17px}
 
 /* About Us */
-.about-hero{padding-bottom:48px}
-.story{display:block;padding:56px var(--side)}
+.about-hero{padding-bottom:104px} /* room for the phone chevron between the button and "Why we started" */
+.story{display:block;padding:108px var(--side) 56px}
 .story .h2{max-width:none}
 .story .txt{margin-top:20px}
 .story .txt p{font-size:17px}

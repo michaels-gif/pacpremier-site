@@ -6,7 +6,7 @@ const { heading, paragraphs } = Astro.props;
 ---
 <section class="story">
   {/* Smaller reach here: the hero above has less padding and a button at its left edge. */}
-  <RibbonSmall side="left" id="rib-story-sm" tip={40} />
+  <RibbonSmall side="left" id="rib-story-sm" />
   <h2 class="h2">{heading}</h2>
   <div class="txt">
     {paragraphs.map((p) => <p>{p}</p>)}
