@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>For Advisors | Pacific Premier Insurance Associates</title>
 <style>
 @font-face{font-family:Poppins;font-weight:300;src:url("fonts/poppins-latin-300-normal.woff2") format("woff2")}
@@ -136,6 +137,12 @@ footer{height:34px;background:linear-gradient(90deg,#9cc653,#3d7a3a)}
 .hero h1{white-space:normal;font-size:54px;line-height:1.08}
 .hero .copy{max-width:690px}
 .hero img{width:330px}
+.hero{padding-right:var(--pad)}
+/* hero photo: runs off the right edge with a green block behind it */
+.hero.ph{position:relative;min-height:624px;padding-right:572px}
+.hero.ph .pwrap{position:absolute;right:0;top:16px;bottom:72px;width:500px}
+.hero.ph .pwrap img.hphoto{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:46% 40%}
+.hero.ph .pwrap:before{content:"";position:absolute;z-index:0;left:-40px;top:40px;right:0;bottom:-40px;background:linear-gradient(135deg,#9cc653 0%,#5c9a42 55%,#356b2e 100%)}
 .hero .sub{max-width:560px}
 .cta-row{display:flex;align-items:center;gap:28px}
 .textlink{font-weight:600;font-size:15px;color:var(--green);border-bottom:2px solid #a7c758;padding-bottom:2px}
@@ -161,7 +168,7 @@ footer{height:34px;background:linear-gradient(90deg,#9cc653,#3d7a3a)}
 /* band heading */
 .band .h2{color:#fff;margin-bottom:34px}
 /* where we stand */
-.standv3 .h3{margin-bottom:18px}
+.standv3 .h3{margin-bottom:18px;color:var(--green)}
 /* 360 */
 .r360{display:grid;grid-template-columns:290px 1fr;gap:104px;align-items:center}
 .r360 .pains p{white-space:nowrap}
@@ -197,6 +204,13 @@ nav span:not(.btn){display:none}
 nav .btn{padding:10px 14px;font-size:11px}
 .hero{flex-direction:column-reverse;align-items:flex-start;padding:20px 24px 48px;gap:18px}
 .hero img{width:104px;align-self:flex-start}
+.hero.ph{min-height:0;padding-right:24px}
+.hero.ph .pwrap{position:relative;top:auto;bottom:auto;right:auto;width:calc(100% + 48px);height:290px;margin:-20px -24px 6px}
+.hero.ph .pwrap:before{display:none}
+.hero.ph .pwrap img.hphoto{object-position:36% 40%}
+.hero .onpage{padding:0;margin-top:34px}
+.onpage .links span{align-items:flex-start}
+.onpage .links .chev{margin-top:.38em}
 .hero h1{font-size:36px}
 .hero .sub{font-size:18px;margin:18px 0 26px}
 .cta-row{gap:20px}
@@ -261,14 +275,15 @@ footer{height:22px}
 .why{padding-top:96px;padding-bottom:96px}
 .why p{font-size:20px;line-height:1.6;max-width:840px;margin-top:20px;color:var(--body)}
 .why p b{color:var(--ink);font-weight:600}
-.fit{position:relative;overflow:visible;padding-bottom:120px}
+.fit{position:relative;overflow:visible;padding-bottom:186px}
 .fit .h2{margin-bottom:34px}
 .fit .card p{font-size:17px}
-.fit .note{margin-top:30px;font-size:18px;line-height:1.6;color:var(--body);max-width:900px}
+.fit .note{margin-top:30px;margin-left:329px;font-size:18px;line-height:1.6;color:var(--body);max-width:637px}
 .fit .note b{color:var(--ink);font-weight:600}
-.when{display:grid;grid-template-columns:400px 1fr;gap:48px;align-items:center;position:relative;overflow:visible;padding-top:130px;padding-bottom:110px}
-.when>*:not(.ribbon){position:relative;z-index:2}
-.when .list{display:grid;grid-template-columns:1fr;gap:16px;max-width:560px}
+.when{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:48px;align-items:center;position:relative;z-index:2;background:#fff}
+.when .h2{max-width:300px}
+.when .list{display:grid;grid-template-columns:1fr;gap:14px}
+.when .wcol .btn{margin-top:30px}
 .steps{position:relative}
 .when .item{display:flex;gap:16px;font-size:19px;line-height:1.5;color:var(--ink)}
 .when .item .chev{margin-top:.3em}
@@ -304,6 +319,7 @@ footer{height:22px}
 .why{padding:56px 24px}
 .why p{font-size:17px}
 .fit{padding-bottom:56px}
+.fit .note{margin-left:0}
 .when{display:block;padding:56px 24px}
 .when .list{margin-top:24px}
 .when .item{font-size:17px}
@@ -313,6 +329,30 @@ footer{height:22px}
 .advteam .trio{flex-direction:column;align-items:center;gap:36px}
 .close.photo{padding:72px 24px}
 .close p{font-size:17px}
+}
+
+/* Wide layout (Dec 12b): bands and photos run edge to edge; content sits in a centered 1200px column; ribbons are drawn for a 1440px-wide page and pinned to that column */
+@media (min-width:601px){
+:root{--pad:max(40px,calc((100vw - 1200px) / 2));--gut:calc(var(--pad) - 120px)}
+html{overflow-x:auto}
+body{width:auto;min-width:1232px;overflow-x:clip}
+header{padding-left:var(--pad);padding-right:var(--pad)}
+.hero:not(.ph){padding-right:var(--pad)}
+.ribbon{overflow:visible}
+.faq .qa{max-width:960px}
+.rb,.rf,.rt,.rib-team,.rib-360{left:var(--gut)}
+.rib-adv,.rib-c{right:var(--gut)}
+/* hero photo is a full panel: from the middle of the page to the right edge of the screen, from the header down to the green band */
+.hero.ph{display:block;position:relative;min-height:0;padding:76px var(--pad) 84px}
+.hero.ph .copy{max-width:calc(50% - 56px)}
+.hero.ph .pwrap{position:absolute;top:0;bottom:0;left:50%;right:0;width:auto;height:auto}
+.hero.ph .pwrap:before{display:none}
+.hero.ph .pwrap img.hphoto{object-position:36% 40%}
+.hero .onpage{padding:0;margin-top:46px}
+.hero .onpage p{font-size:17.5px;max-width:500px}
+.hero .onpage .links{flex-direction:column;gap:10px;margin-top:16px}
+/* the notes line up under the second card */
+.fit .note{margin-left:calc((100% - 44px) / 3 + 22px);max-width:calc((100% - 44px) * 2 / 3 + 22px)}
 }
 header a,nav a{color:inherit;text-decoration:none}
 </style>
@@ -324,19 +364,18 @@ header a,nav a{color:inherit;text-decoration:none}
   <nav><a href="about-us.html"><span>About Us</span></a><a href="for-advisors.html"><span>For Advisors</span></a><a href="contact.html"><span class="btn">Get started</span></a></nav>
 </header>
 
-<section class="hero">
+<section class="hero ph">
   <div class="copy">
     <h1>An ally on the insurance side.</h1>
     <div class="sub">We help protect the plan you’re building with your client, and we keep you in the loop from the first call.</div>
     <div class="cta-row"><span class="btn">Introduce a client</span><span class="textlink">How it works</span></div>
+    <div class="onpage">
+      <p>If you’re a professional who works with clients that own real estate, this page is for you.</p>
+      <div class="links"><span><i class="chev"></i>Who we’re a good fit for</span><span><i class="chev"></i>When to bring us in</span><span><i class="chev"></i>What happens after you introduce someone</span></div>
+    </div>
   </div>
-  <img src="images/ring3d.png" alt="">
+  <div class="pwrap"><img class="hphoto" src="images/bg/advisors_hero_wide.jpg" alt="Two professionals talking across a table"></div>
 </section>
-
-<div class="onpage">
-  <p>If you’re a professional who works with clients that own real estate, this page is for you.</p>
-  <div class="links"><span><i class="chev"></i>Who we’re a good fit for</span><span><i class="chev"></i>When to bring us in</span><span><i class="chev"></i>What happens after you introduce someone</span></div>
-</div>
 
 <section class="stake">
   <p>You’ve built a plan with your client.</p>
@@ -350,6 +389,17 @@ header a,nav a{color:inherit;text-decoration:none}
 </section>
 
 <section class="gray fence fit">
+<svg class="ribbon rb" style="top:-60px" width="1440" height="2000" viewBox="0 -60 1440 2000" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs>
+    <linearGradient id="zLa" x1="0" y1="0" x2="1" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(555 0 0 645 -60 -38)"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient>
+    <linearGradient id="zLc" x1="0" y1="0" x2="1" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1095 0 0 1185 405 607)"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient>
+    <linearGradient id="zD" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8c3c"/><stop offset="1" stop-color="#356b2e"/></linearGradient>
+    <filter id="zsh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#1d3a14" flood-opacity=".30"/></filter>
+  </defs>
+<polygon points="-960,-938 495,517 495,607 -960,-848" fill="url(#zLa)"/>
+<polygon points="405,607 2400,2602 2400,2692 405,697" fill="url(#zLc)"/>
+<polygon points="495,517 405,607 405,697 495,607" fill="url(#zD)" filter="url(#zsh)"/>
+</svg>
   <div class="h2">Who we’re a good fit for</div>
   <div class="cards">
     <div class="card"><h3>Real estate investors</h3><p>Apartment portfolios, leased commercial buildings, and condo and HOA communities, often held across several entities and lenders.</p></div>
@@ -361,37 +411,16 @@ header a,nav a{color:inherit;text-decoration:none}
 </section>
 
 <section class="when">
-<svg class="ribbon rb" style="top:-300px" width="1232" height="900" viewBox="0 -300 1232 900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <defs>
-    <linearGradient id="wbL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient>
-    <linearGradient id="wbD" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8c3c"/><stop offset="1" stop-color="#356b2e"/></linearGradient>
-    <filter id="wbsh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#1d3a14" flood-opacity=".30"/></filter>
-  </defs>
-<polygon points="-82.5,-232.5 530,380 530,290 -37.5,-277.5" fill="url(#wbL)"/>
-</svg>
-<svg class="ribbon rf" style="top:-300px" width="1232" height="900" viewBox="0 -300 1232 900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <defs>
-    <linearGradient id="wfL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient>
-    <linearGradient id="wfD" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8c3c"/><stop offset="1" stop-color="#356b2e"/></linearGradient>
-    <filter id="wfsh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#1d3a14" flood-opacity=".30"/></filter>
-  </defs>
-<polygon points="530,380 390,520 390,430 530,290" fill="url(#wfD)" filter="url(#wfsh)"/>
-</svg>
-<svg class="ribbon rt" style="top:-300px" width="1232" height="1750" viewBox="0 -300 1232 1750" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <defs>
-    <linearGradient id="wtL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient>
-    <linearGradient id="wtD" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8c3c"/><stop offset="1" stop-color="#356b2e"/></linearGradient>
-    <filter id="wtsh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#1d3a14" flood-opacity=".30"/></filter>
-  </defs>
-<polygon points="390,520 1277.5,1407.5 1322.5,1362.5 390,430" fill="url(#wtL)"/>
-</svg>
   <div class="h2">When to bring us in</div>
+  <div class="wcol">
   <div class="list">
     <div class="item"><i class="chev"></i><span>They just got a non-renewal notice or a big increase at renewal.</span></div>
     <div class="item"><i class="chev"></i><span>Their agent retired, or they’re not sure who’s looking after their insurance anymore.</span></div>
     <div class="item"><i class="chev"></i><span>Their insurance is split across several agents, and they’re handling pieces of it themselves.</span></div>
     <div class="item"><i class="chev"></i><span>They’re buying a building or adding a property.</span></div>
     <div class="item"><i class="chev"></i><span>You’re reviewing their plan, and the risk and real estate side is the piece nobody owns.</span></div>
+  </div>
+  <span class="btn">Introduce a client</span>
   </div>
 </section>
 
@@ -401,7 +430,7 @@ header a,nav a{color:inherit;text-decoration:none}
     <div><div class="n">1</div><div class="t">You tell us about your client.</div><div class="d">Call or email us directly. A few lines on who they are and what’s on their mind is plenty.</div></div>
     <div><div class="n">2</div><div class="t">You choose how involved you are.</div><div class="d">Want to hear our plan before we reach out? We’ll walk you through it. Rather hand it off? We’ll take it from there.</div></div>
     <div><div class="n">3</div><div class="t">We ask for the whole picture.</div><div class="d">Every declarations page, so we see all of it instead of one piece.</div></div>
-    <div><div class="n">4</div><div class="t">We stay in touch.</div><div class="d">With your client’s OK, we keep you posted and work alongside the plan you’re building with them.</div></div>
+    <div><div class="n">4</div><div class="t">We keep you in the loop.</div><div class="d">Once the plan is in place, and with your client’s OK, we keep you up to date and work alongside the plan you’re building with them.</div></div>
   </div>
 </section>
 
@@ -433,17 +462,17 @@ header a,nav a{color:inherit;text-decoration:none}
 <section class="faq">
   <div class="h2">Questions advisors ask</div>
   <div class="qa open"><div class="q">How do I introduce a client?</div><div class="a">Call or email us directly at 858-386-4443 or hello@pacpremier.com. Or give your client our number and ask them to mention you.</div></div>
-  <div class="qa"><div class="q">What kind of clients should I send you?</div><div class="a"></div></div>
-  <div class="qa"><div class="q">Is there a minimum size?</div><div class="a"></div></div>
-  <div class="qa"><div class="q">My client only needs help with one policy right now. Should I still send them?</div><div class="a"></div></div>
-  <div class="qa"><div class="q">What will you need from my client?</div><div class="a"></div></div>
-  <div class="qa"><div class="q">Will you keep me in the loop?</div><div class="a"></div></div>
-  <div class="qa"><div class="q">Will you go around me or compete with what I do?</div><div class="a"></div></div>
-  <div class="qa"><div class="q">Do you work with more than one insurance company?</div><div class="a"></div></div>
-  <div class="qa"><div class="q">Will my client pay more with you?</div><div class="a"></div></div>
-  <div class="qa"><div class="q">Who does my client call if they have a claim?</div><div class="a"></div></div>
-  <div class="qa"><div class="q">I manage property for owners. Can you work with my team?</div><div class="a"></div></div>
-  <div class="qa"><div class="q">Do you pay referral fees?</div><div class="a"></div></div>
+  <div class="qa"><div class="q">What kind of clients should I send you?</div><div class="a">Owners with California real estate at the center of what they’ve built: investors, businesses that run on property, and private clients with a lot to protect. If they own real estate and have more than a policy or two, we’d like to meet them.</div></div>
+  <div class="qa"><div class="q">Is there a minimum size?</div><div class="a">No. Fit matters more to us than size. If your client has real estate at the center of what they’ve built and wants one advisor holding the whole picture, send them our way.</div></div>
+  <div class="qa"><div class="q">My client only needs help with one policy right now. Should I still send them?</div><div class="a">Yes. We’ll start with the one that’s giving them trouble. To do it right, we’ll ask to see the rest.</div></div>
+  <div class="qa"><div class="q">What will you need from my client?</div><div class="a">Their declarations pages, all of them. That’s the summary page at the front of each policy, and it’s how we see the whole picture instead of one piece.</div></div>
+  <div class="qa"><div class="q">Will you keep me in the loop?</div><div class="a">Yes, as much as you’d like. If you want to hear our plan before we reach out, we’ll walk you through it. Once the plan is in place, and with your client’s OK, we keep you up to date.</div></div>
+  <div class="qa"><div class="q">Will you go around me or compete with what I do?</div><div class="a">No. We stay on the insurance side. We don’t manage money or give legal or tax advice, and we work alongside the plan you’re building.</div></div>
+  <div class="qa"><div class="q">Do you work with more than one insurance company?</div><div class="a">Yes. We’re independent, so we can place each part of your client’s insurance with whichever company fits it best.</div></div>
+  <div class="qa"><div class="q">Will my client pay more with you?</div><div class="a">We’re always competitive. When a cheaper option comes up, we show your client what’s different about it, so they choose with their eyes open.</div></div>
+  <div class="qa"><div class="q">Who does my client call if they have a claim?</div><div class="a">Us, first. We support them through it from that first call.</div></div>
+  <div class="qa"><div class="q">I manage property for owners. Can you work with my team?</div><div class="a">Yes. Property managers are some of our closest partners. We work with your team on what they need from us, like certificates and renewal timing, so they’re not double-checking our work.</div></div>
+  <div class="qa"><div class="q">Do you pay referral fees?</div><div class="a">No. We don’t pay referral fees.</div></div>
 </section>
 
 <section class="close photo">
@@ -451,9 +480,9 @@ header a,nav a{color:inherit;text-decoration:none}
   <defs>
     <linearGradient id="rf2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient>
     <linearGradient id="rb2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8c3c"/><stop offset="1" stop-color="#356b2e"/></linearGradient>
-  </defs>
-  <polygon points="70,190 70,280 250,460 250,370" fill="url(#rf2)"/>
-  <polygon points="70,190 70,280 250,100 250,10" fill="url(#rb2)"/>
+  <linearGradient id="rf2_w2_1" x1="0" y1="0" x2="1" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(180 0 0 270 70 190)"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient><linearGradient id="rb2_w2_2" x1="1" y1="0" x2="0" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(180 0 0 270 70 10)"><stop offset="0" stop-color="#4f8c3c"/><stop offset="1" stop-color="#356b2e"/></linearGradient></defs>
+  <polygon points="70,190 70,280 1150,1360 1150,1270" fill="url(#rf2_w2_1)"/>
+  <polygon points="70,190 70,280 1150,-800 1150,-890" fill="url(#rb2_w2_2)"/>
 </svg>
   <div class="h2">Introducing a client?</div>
   <p>Call or email us directly, and tell us how involved you’d like to be.</p>

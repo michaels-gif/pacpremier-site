@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pacific Premier Insurance Associates</title>
 <style>
 @font-face{font-family:Poppins;font-weight:300;src:url("fonts/poppins-latin-300-normal.woff2") format("woff2")}
@@ -88,8 +89,16 @@ nav{display:flex;align-items:center;gap:52px;font-weight:500;font-size:15px}
 /* marquee */
 .band{background:linear-gradient(100deg,#86bd4c 0%,#6aa744 35%,#468a3a 70%,#2f7a32 100%);color:#fff;padding:78px 0 86px;text-align:center;overflow:hidden}
 .band .eyebrow{color:#fff;font-size:17px;margin-bottom:34px}
-.band .scroll{white-space:nowrap;font-weight:300;font-size:46px;line-height:1.2;margin-left:-318px}
+/* The list scrolls right to left in a continuous loop. The ten items are written twice (second copy hidden from screen readers) so the loop has no seam. */
+.band .scroll{white-space:nowrap;font-weight:300;font-size:46px;line-height:1.2;overflow:hidden}
+.band .scroll .track{display:flex;width:max-content;animation:bandscroll 60s linear infinite}
+.band .scroll .set{display:flex;flex:none;align-items:center}
 .band .scroll span{margin:0 26px}
+.band .scroll i{font-style:normal}
+@keyframes bandscroll{to{transform:translateX(-50%)}}
+/* Visitors who have "reduce motion" turned on get the same list standing still, wrapped and centered */
+@media (prefers-reduced-motion:reduce){.band .scroll{white-space:normal;padding:0 24px;line-height:1.5}.band .scroll .track{display:block;width:auto;animation:none}.band .scroll .set{display:block}.band .scroll .set+.set,.band .scroll .set i:last-child{display:none}.band .scroll span{margin:0 14px}}
+@media (prefers-reduced-motion:reduce) and (max-width:600px){.band .scroll{font-size:21px}}
 .band.photo{background-image:url(images/bg/apts.jpg);background-position:center 62%;padding:112px 0 120px}
 .band.photo:before{background:linear-gradient(100deg,rgba(134,189,76,.80) 0%,rgba(106,167,68,.84) 35%,rgba(70,138,58,.88) 70%,rgba(47,122,50,.93) 100%)}
 
@@ -161,7 +170,7 @@ footer{height:34px;background:linear-gradient(90deg,#9cc653,#3d7a3a)}
 /* band heading */
 .band .h2{color:#fff;margin-bottom:34px}
 /* where we stand */
-.standv3 .h3{margin-bottom:18px}
+.standv3 .h3{margin-bottom:18px;color:var(--green)}
 /* 360 */
 .r360{display:grid;grid-template-columns:290px 1fr;gap:104px;align-items:center}
 .r360 .pains p{white-space:nowrap}
@@ -227,7 +236,7 @@ nav .btn{padding:10px 14px;font-size:11px}
 .avatar{width:108px;height:108px}
 .ribbon{display:none}
 .band.photo{padding:64px 0 72px}
-.band .scroll{font-size:28px;margin-left:-140px}
+.band .scroll{font-size:28px}
 .standv3 .big{font-size:22px}
 .fence .cards{grid-template-columns:1fr;gap:16px}
 .r360{grid-template-columns:1fr;gap:18px}
@@ -251,6 +260,21 @@ footer{height:22px}
 .site-footer .fbrand img{width:210px}
 .site-footer .flegal{margin-top:28px}
 }
+
+/* Wide layout (Dec 12b): bands and photos run edge to edge; content sits in a centered 1200px column; ribbons are drawn for a 1440px-wide page and pinned to that column */
+@media (min-width:601px){
+:root{--pad:max(40px,calc((100vw - 1200px) / 2));--gut:calc(var(--pad) - 120px)}
+html{overflow-x:auto}
+body{width:auto;min-width:1232px;overflow-x:clip}
+header{padding-left:var(--pad);padding-right:var(--pad)}
+.hero:not(.ph){padding-right:var(--pad)}
+.ribbon{overflow:visible}
+.r360{gap:136px}  /* room for the ribbon fold between the 360 heading and the text */
+.faq .qa{max-width:960px}
+.rb,.rf,.rt,.rib-team,.rib-360{left:var(--gut)}
+.rib-adv,.rib-c{right:var(--gut)}
+}
+@media (min-width:1700px){.faq{position:relative;z-index:2;background:#fff}}  /* wide screens: the 360 ribbon stays tucked under the advisors band so it never crosses the "<" in the margin */
 header a,nav a{color:inherit;text-decoration:none}
 </style>
 </head>
@@ -309,9 +333,9 @@ header a,nav a{color:inherit;text-decoration:none}
   <defs>
     <linearGradient id="rf1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient>
     <linearGradient id="rb1" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8c3c"/><stop offset="1" stop-color="#356b2e"/></linearGradient>
-  </defs>
-  <polygon points="165,175 165,265 -10,90 -10,0" fill="url(#rf1)"/>
-  <polygon points="165,175 165,265 -10,440 -10,350" fill="url(#rb1)"/>
+  <linearGradient id="rf1_w1_1" x1="0" y1="0" x2="1" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(175 0 0 265 -10 0)"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient><linearGradient id="rb1_w1_2" x1="1" y1="0" x2="0" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(175 0 0 265 -10 175)"><stop offset="0" stop-color="#4f8c3c"/><stop offset="1" stop-color="#356b2e"/></linearGradient></defs>
+  <polygon points="165,175 165,265 -910,-810 -910,-900" fill="url(#rf1_w1_1)"/>
+  <polygon points="165,175 165,265 -910,1340 -910,1250" fill="url(#rb1_w1_2)"/>
 </svg>
   <h2>One advisor holding the whole picture, with a team behind them.</h2>
   <span class="btn">Meet the team</span>
@@ -325,7 +349,10 @@ header a,nav a{color:inherit;text-decoration:none}
 
 <div class="band photo">
   <div class="h2">The Whole Picture</div>
-  <div class="scroll"><span>Collections</span>•<span>Personal umbrellas</span>•<span>Leased commercial buildings</span>•<span>Apartment portfolios</span>•<span>Condo and HOA communities</span></div>
+  <div class="scroll"><div class="track">
+    <div class="set"><span>Personal umbrellas</span><i>•</i><span>Leased commercial buildings</span><i>•</i><span>Apartment portfolios</span><i>•</i><span>Condo and HOA communities</span><i>•</i><span>Self-storage</span><i>•</i><span>Senior housing</span><i>•</i><span>Small hotels</span><i>•</i><span>Second homes</span><i>•</i><span>Vacation rentals</span><i>•</i><span>Collections</span><i>•</i></div>
+    <div class="set" aria-hidden="true"><span>Personal umbrellas</span><i>•</i><span>Leased commercial buildings</span><i>•</i><span>Apartment portfolios</span><i>•</i><span>Condo and HOA communities</span><i>•</i><span>Self-storage</span><i>•</i><span>Senior housing</span><i>•</i><span>Small hotels</span><i>•</i><span>Second homes</span><i>•</i><span>Vacation rentals</span><i>•</i><span>Collections</span><i>•</i></div>
+  </div></div>
 </div>
 
 <section class="standv3">
@@ -342,29 +369,17 @@ header a,nav a{color:inherit;text-decoration:none}
 </section>
 
 <section class="r360-wrap">
-<svg class="ribbon rb" style="top:-380px" width="1232" height="980" viewBox="0 -380 1232 980" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <defs>
-    <linearGradient id="zbL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient>
-    <linearGradient id="zbD" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8c3c"/><stop offset="1" stop-color="#356b2e"/></linearGradient>
-    <filter id="zbsh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#1d3a14" flood-opacity=".30"/></filter>
-  </defs>
-<polygon points="-82.5,-282.5 470.0,270.0 470.0,180.0 -37.5,-327.5" fill="url(#zbL)"/>
+<svg class="ribbon rb" style="top:-380px" width="1440" height="980" viewBox="0 -380 1440 980" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs><linearGradient id="zbLa" x1="0" y1="0" x2="1" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(565 0 0 655 -60 -435)"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient></defs>
+<polygon points="-960,-1335 505,130 505,220 -960,-1245" fill="url(#zbLa)"/>
 </svg>
-<svg class="ribbon rf" style="top:-380px" width="1232" height="980" viewBox="0 -380 1232 980" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <defs>
-    <linearGradient id="zfL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient>
-    <linearGradient id="zfD" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8c3c"/><stop offset="1" stop-color="#356b2e"/></linearGradient>
-    <filter id="zfsh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#1d3a14" flood-opacity=".30"/></filter>
-  </defs>
-<polygon points="470.0,270.0 330.0,410.0 330.0,320.0 470.0,180.0" fill="url(#zfD)" filter="url(#zfsh)"/>
+<svg class="ribbon rf" style="top:-380px" width="1440" height="980" viewBox="0 -380 1440 980" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs><linearGradient id="zfD" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8c3c"/><stop offset="1" stop-color="#356b2e"/></linearGradient><filter id="zfsh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#1d3a14" flood-opacity=".30"/></filter></defs>
+<polygon points="505,220 365,360 365,270 505,130" fill="url(#zfD)" filter="url(#zfsh)"/>
 </svg>
-<svg class="ribbon rt" style="top:-380px" width="1232" height="1750" viewBox="0 -380 1232 1750" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-  <defs>
-    <linearGradient id="ztL" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient>
-    <linearGradient id="ztD" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8c3c"/><stop offset="1" stop-color="#356b2e"/></linearGradient>
-    <filter id="ztsh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="2" dy="5" stdDeviation="4" flood-color="#1d3a14" flood-opacity=".30"/></filter>
-  </defs>
-<polygon points="330.0,410.0 1277.5,1357.5 1322.5,1312.5 330.0,320.0" fill="url(#ztL)"/>
+<svg class="ribbon rt" style="top:-380px" width="1440" height="2100" viewBox="0 -380 1440 2100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <defs><linearGradient id="ztLc" x1="0" y1="0" x2="1" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1135 0 0 1225 365 270)"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient></defs>
+<polygon points="365,360 2400,2395 2400,2305 365,270" fill="url(#ztLc)"/>
 </svg>
   <div class="r360">
     <div class="h2">The PacPremier 360°&nbsp;Review</div>
@@ -394,13 +409,13 @@ header a,nav a{color:inherit;text-decoration:none}
 <section class="faq">
   <div class="h2">Questions we hear</div>
   <div class="qa open"><div class="q">Who do you work with?</div><div class="a">Real estate investors, businesses built on property, and private clients with a lot to protect, mostly here in California. If you own real estate and have more than a policy or two, we built this for you.</div></div>
-  <div class="qa"><div class="q">Why should one advisor handle all of my insurance?</div><div class="a"></div></div>
-  <div class="qa"><div class="q">Are you tied to one insurance company?</div><div class="a"></div></div>
-  <div class="qa"><div class="q">Will you be competitive on price?</div><div class="a"></div></div>
-  <div class="qa"><div class="q">I only need help with one policy right now. Can you help?</div><div class="a"></div></div>
-  <div class="qa"><div class="q">What do you need from me to get started?</div><div class="a"></div></div>
-  <div class="qa"><div class="q">Someone I trust sent me to you. Will you keep them in the loop?</div><div class="a"></div></div>
-  <div class="qa"><div class="q">What happens when I have a claim?</div><div class="a"></div></div>
+  <div class="qa"><div class="q">Why should one advisor handle all of my insurance?</div><div class="a">Because the worst gaps tend to sit where one policy ends and the next begins. With one advisor holding the whole picture, someone is looking at how the pieces fit together, not just at each renewal on its own.</div></div>
+  <div class="qa"><div class="q">Are you tied to one insurance company?</div><div class="a">No. We’re independent. No insurance company owns us or tells us what to recommend, so each piece goes where it fits best.</div></div>
+  <div class="qa"><div class="q">Will you be competitive on price?</div><div class="a">Always. But a cheaper policy is often a different policy, so we walk you through what you’d be giving up before you decide.</div></div>
+  <div class="qa"><div class="q">I only need help with one policy right now. Can you help?</div><div class="a">We’ll start with the one that’s giving you trouble. To do it right, we’ll ask to see the rest, because one policy on its own doesn’t show how the pieces fit.</div></div>
+  <div class="qa"><div class="q">What do you need from me to get started?</div><div class="a">Your declarations pages, all of them. That’s the summary page at the front of each policy, and it’s how we see the whole picture instead of one piece.</div></div>
+  <div class="qa"><div class="q">Someone I trust sent me to you. Will you keep them in the loop?</div><div class="a">If you’d like us to. With your OK, we keep them up to date and work alongside the plan you’re building with them.</div></div>
+  <div class="qa"><div class="q">What happens when I have a claim?</div><div class="a">Call us first. We’re there to support you through it.</div></div>
 </section>
 
 <section class="contact photo">
@@ -408,9 +423,9 @@ header a,nav a{color:inherit;text-decoration:none}
   <defs>
     <linearGradient id="rf2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient>
     <linearGradient id="rb2" x1="1" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4f8c3c"/><stop offset="1" stop-color="#356b2e"/></linearGradient>
-  </defs>
-  <polygon points="70,190 70,280 250,460 250,370" fill="url(#rf2)"/>
-  <polygon points="70,190 70,280 250,100 250,10" fill="url(#rb2)"/>
+  <linearGradient id="rf2_w5_1" x1="0" y1="0" x2="1" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(180 0 0 270 70 190)"><stop offset="0" stop-color="#b9d66a"/><stop offset="1" stop-color="#7db656"/></linearGradient><linearGradient id="rb2_w5_2" x1="1" y1="0" x2="0" y2="1" gradientUnits="userSpaceOnUse" gradientTransform="matrix(180 0 0 270 70 10)"><stop offset="0" stop-color="#4f8c3c"/><stop offset="1" stop-color="#356b2e"/></linearGradient></defs>
+  <polygon points="70,190 70,280 1150,1360 1150,1270" fill="url(#rf2_w5_1)"/>
+  <polygon points="70,190 70,280 1150,-800 1150,-890" fill="url(#rb2_w5_2)"/>
 </svg>
   <div class="h2">Bring us your difficult insurance problems.</div>
   <div class="formwrap">

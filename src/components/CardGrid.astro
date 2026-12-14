@@ -1,10 +1,11 @@
 ---
 /*
   Gray section of white cards. Three across by default.
-  variant "fit": heading above, notes below (For Advisors).
-  variant "values": two across with a heading (About Us).
+  variant "fit": heading above, notes below (For Advisors). The long ribbon folds under these cards.
+  variant "values": two across with a heading (About Us). A folded ribbon comes in on the right.
   Notes sit under the cards; a note can start with a bold lead-in.
 */
+import RibbonLong from './RibbonLong.astro';
 interface Props {
   heading?: string;
   cards: { title: string; text: string }[];
@@ -15,6 +16,8 @@ interface Props {
 const { heading, cards, variant, id, notes = [] } = Astro.props;
 ---
 <section class:list={['gray', 'fence', variant]} id={id}>
+  {variant === 'fit' && <RibbonLong name="advisors-fit" />}
+  {variant === 'values' && <RibbonLong name="about-values" />}
   {heading && <h2 class="h2">{heading}</h2>}
   <div class="cards">
     {cards.map((c) => (

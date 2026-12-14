@@ -1,14 +1,12 @@
 ---
-/* Heading on the left, story paragraphs on the right. The long ribbon folds here. */
-import RibbonZ from './RibbonZ.astro';
+/* Heading on the left, story paragraphs on the right. (Since Dec 13 the desktop ribbon runs through the "How we work" cards instead.) */
 import RibbonSmall from './RibbonSmall.astro';
 interface Props { heading: string; paragraphs: string[] }
 const { heading, paragraphs } = Astro.props;
 ---
 <section class="story">
-  <RibbonZ id="rib-story" foldX={500} foldY={400} tailEndX={705} above={300} tailHeight={1300} />
   {/* Smaller reach here: the hero above has less padding and a button at its left edge. */}
-  <RibbonSmall side="left" id="rib-story-sm" tip={40} />
+  <RibbonSmall side="left" id="rib-story-sm" />
   <h2 class="h2">{heading}</h2>
   <div class="txt">
     {paragraphs.map((p) => <p>{p}</p>)}

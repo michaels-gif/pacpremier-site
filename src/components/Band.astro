@@ -1,9 +1,21 @@
 ---
-/* Green photo band with a heading and one long line of coverage types that runs off both edges. */
+/*
+  Green photo band with a heading and a list of coverage types that scrolls right
+  to left in a slow, continuous loop (CSS only, no script). The list is written
+  twice in one row and the row slides left by half its width, so the loop has no
+  seam. The second copy is hidden from screen readers. Visitors with "reduce
+  motion" turned on get one copy standing still, wrapped and centered.
+*/
 interface Props { heading: string; items: string[] }
 const { heading, items } = Astro.props;
 ---
 <div class="band photo">
   <h2 class="h2">{heading}</h2>
-  <div class="scroll">{items.map((item, i) => (<>{i > 0 && '•'}<span>{item}</span></>))}</div>
+  <div class="scroll"><div class="track">
+    {[false, true].map((copy) => (
+      <div class="set" aria-hidden={copy ? 'true' : undefined}>
+        {items.map((item) => (<><span>{item}</span><i>•</i></>))}
+      </div>
+    ))}
+  </div></div>
 </div>
