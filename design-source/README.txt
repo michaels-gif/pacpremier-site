@@ -47,6 +47,8 @@ in. The pages show the first one open; opening and closing on click is done in
 the live site, not in these files.
 
 CHANGED DEC 13
+- Homepage: the list in "The Whole Picture" band now scrolls (all ten items, in a
+  loop). Earlier files showed a frozen frame with five items.
 - Contact page: phone layout added (it had none).
 - Homepage: the ribbon fold beside "The PacPremier 360 Review" moved right and
   the gap widened so the fold no longer touches the heading.

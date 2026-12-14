@@ -26,8 +26,9 @@ The reference pages are static HTML with all styles in one `<style>` block per p
 5. **Homepage, 1700px and wider.** The FAQ section sits above the 360 ribbon (`@media (min-width:1700px)` rule) so the ribbon tucks under it.
 6. **FAQ answers.** Every question on the Homepage (8) and For Advisors (12) has an answer. Use the text in `FAQ_ANSWERS.md` word for word. Each question opens and closes when clicked, and the first one starts open. The reference pages have no click behavior of their own (they just show the first one open); the live site already has it, so keep that and make sure every answer shows.
 7. **Contact page phone layout.** The Contact page now has a phone layout (the CSS block marked `Phone layout for Contact (added Dec 13)`): one column, headline, then the form, then phone, email and address, then the advisors box.
-8. **About Us hero.** Stays as the 3D ring (`images/ring3d.png`). There is no team group photo. Do not add one.
-9. **For Advisors, step 4** reads "We keep you in the loop."
+8. **Homepage, "The Whole Picture" band.** The list under the heading scrolls right to left in a slow, continuous loop (about 60 seconds per loop, no pause, no script needed). It shows all ten items in this order: Personal umbrellas, Leased commercial buildings, Apartment portfolios, Condo and HOA communities, Self-storage, Senior housing, Small hotels, Second homes, Vacation rentals, Collections, with a bullet between each. The reference does it in CSS only: the ten items are written twice inside `.band .scroll .track` and the track slides by half its width (`@keyframes bandscroll`). Visitors with "reduce motion" turned on get the same list standing still, wrapped and centered. Earlier files showed this band frozen with five items; that was a still frame, not the design.
+9. **About Us hero.** Stays as the 3D ring (`images/ring3d.png`). There is no team group photo. Do not add one.
+10. **For Advisors, step 4** reads "We keep you in the loop."
 
 ## Rules that must hold
 
@@ -47,6 +48,7 @@ Open the deploy preview and each matching reference page side by side at 1280, 1
 - No ribbon crosses any text at any of those widths.
 - Nothing scrolls sideways at 1280 and wider, or on a phone.
 - Every FAQ opens and shows its answer.
+- The list in "The Whole Picture" band on the homepage is moving, on desktop and on a phone.
 - The For Advisors photo fills the right half of the hero with no white gap around it.
 - The four pages link to each other from the header and footer.
 

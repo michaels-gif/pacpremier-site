@@ -89,8 +89,16 @@ nav{display:flex;align-items:center;gap:52px;font-weight:500;font-size:15px}
 /* marquee */
 .band{background:linear-gradient(100deg,#86bd4c 0%,#6aa744 35%,#468a3a 70%,#2f7a32 100%);color:#fff;padding:78px 0 86px;text-align:center;overflow:hidden}
 .band .eyebrow{color:#fff;font-size:17px;margin-bottom:34px}
-.band .scroll{white-space:nowrap;font-weight:300;font-size:46px;line-height:1.2;margin-left:-318px}
+/* The list scrolls right to left in a continuous loop. The ten items are written twice (second copy hidden from screen readers) so the loop has no seam. */
+.band .scroll{white-space:nowrap;font-weight:300;font-size:46px;line-height:1.2;overflow:hidden}
+.band .scroll .track{display:flex;width:max-content;animation:bandscroll 60s linear infinite}
+.band .scroll .set{display:flex;flex:none;align-items:center}
 .band .scroll span{margin:0 26px}
+.band .scroll i{font-style:normal}
+@keyframes bandscroll{to{transform:translateX(-50%)}}
+/* Visitors who have "reduce motion" turned on get the same list standing still, wrapped and centered */
+@media (prefers-reduced-motion:reduce){.band .scroll{white-space:normal;padding:0 24px;line-height:1.5}.band .scroll .track{display:block;width:auto;animation:none}.band .scroll .set{display:block}.band .scroll .set+.set,.band .scroll .set i:last-child{display:none}.band .scroll span{margin:0 14px}}
+@media (prefers-reduced-motion:reduce) and (max-width:600px){.band .scroll{font-size:21px}}
 .band.photo{background-image:url(images/bg/apts.jpg);background-position:center 62%;padding:112px 0 120px}
 .band.photo:before{background:linear-gradient(100deg,rgba(134,189,76,.80) 0%,rgba(106,167,68,.84) 35%,rgba(70,138,58,.88) 70%,rgba(47,122,50,.93) 100%)}
 
@@ -228,7 +236,7 @@ nav .btn{padding:10px 14px;font-size:11px}
 .avatar{width:108px;height:108px}
 .ribbon{display:none}
 .band.photo{padding:64px 0 72px}
-.band .scroll{font-size:28px;margin-left:-140px}
+.band .scroll{font-size:28px}
 .standv3 .big{font-size:22px}
 .fence .cards{grid-template-columns:1fr;gap:16px}
 .r360{grid-template-columns:1fr;gap:18px}
@@ -341,7 +349,10 @@ header a,nav a{color:inherit;text-decoration:none}
 
 <div class="band photo">
   <div class="h2">The Whole Picture</div>
-  <div class="scroll"><span>Collections</span>•<span>Personal umbrellas</span>•<span>Leased commercial buildings</span>•<span>Apartment portfolios</span>•<span>Condo and HOA communities</span></div>
+  <div class="scroll"><div class="track">
+    <div class="set"><span>Personal umbrellas</span><i>•</i><span>Leased commercial buildings</span><i>•</i><span>Apartment portfolios</span><i>•</i><span>Condo and HOA communities</span><i>•</i><span>Self-storage</span><i>•</i><span>Senior housing</span><i>•</i><span>Small hotels</span><i>•</i><span>Second homes</span><i>•</i><span>Vacation rentals</span><i>•</i><span>Collections</span><i>•</i></div>
+    <div class="set" aria-hidden="true"><span>Personal umbrellas</span><i>•</i><span>Leased commercial buildings</span><i>•</i><span>Apartment portfolios</span><i>•</i><span>Condo and HOA communities</span><i>•</i><span>Self-storage</span><i>•</i><span>Senior housing</span><i>•</i><span>Small hotels</span><i>•</i><span>Second homes</span><i>•</i><span>Vacation rentals</span><i>•</i><span>Collections</span><i>•</i></div>
+  </div></div>
 </div>
 
 <section class="standv3">
