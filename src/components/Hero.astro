@@ -1,5 +1,11 @@
 ---
-/* Page hero: big headline, intro line, button, optional text link, and the 3D ring. */
+/*
+  Page hero: big headline, intro line, button, optional text link, and on the right
+  either the 3D ring (can be switched off per page) or a photo panel that fills the
+  right half of the screen (For Advisors, Dec 13; About Us, Dec 15).
+  With the photo layout, the page's jump links (an onPageLinks section placed right
+  after the hero) sit in the left column under the buttons; see Sections.astro.
+*/
 interface Link { label: string; href: string }
 interface Props {
   title: string;
@@ -8,10 +14,16 @@ interface Props {
   link?: Link;
   /** Extra class for a page-specific variant, e.g. "about-hero" */
   variant?: string;
+  /** Show the 3D ring on the right. On unless the page switches it off. */
+  showRing?: boolean;
+  /** Photo panel on the right instead of the ring */
+  photo?: { src: string; alt: string; width: number; height: number };
+  /** Jump links shown under the buttons (photo layout) */
+  onPage?: { text: string; links: Link[] };
 }
-const { title, sub, primary, link, variant } = Astro.props;
+const { title, sub, primary, link, variant, showRing = true, photo, onPage } = Astro.props;
 ---
-<section class:list={['hero', variant]}>
+<section class:list={['hero', variant, photo && 'ph', !photo && !showRing && 'no-ring']}>
   <div class="copy">
     <h1>{title}</h1>
     <p class="sub">{sub}</p>
@@ -19,6 +31,18 @@ const { title, sub, primary, link, variant } = Astro.props;
       <a class="btn" href={primary.href}>{primary.label}</a>
       {link && <a class="textlink" href={link.href}>{link.label}</a>}
     </div>
+    {onPage && (
+      <div class="onpage">
+        <p>{onPage.text}</p>
+        <div class="links">
+          {onPage.links.map((l) => <a href={l.href}><i class="chev"></i>{l.label}</a>)}
+        </div>
+      </div>
+    )}
   </div>
-  <img src="/images/ring3d.png" alt="" width="1014" height="1044">
+  {photo ? (
+    <div class="pwrap"><img class="hphoto" src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} fetchpriority="high"></div>
+  ) : (
+    showRing && <img src="/images/ring3d.png" alt="" width="1014" height="1044">
+  )}
 </section>
