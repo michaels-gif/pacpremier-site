@@ -27,8 +27,9 @@ The reference pages are static HTML with all styles in one `<style>` block per p
 6. **FAQ answers.** Every question on the Homepage (8) and For Advisors (12) has an answer. Use the text in `FAQ_ANSWERS.md` word for word. Each question opens and closes when clicked, and the first one starts open. The reference pages have no click behavior of their own (they just show the first one open); the live site already has it, so keep that and make sure every answer shows.
 7. **Contact page phone layout.** The Contact page now has a phone layout (the CSS block marked `Phone layout for Contact (added Dec 13)`): one column, headline, then the form, then phone, email and address, then the advisors box.
 8. **Homepage, "The Whole Picture" band.** The list under the heading scrolls right to left in a slow, continuous loop (about 60 seconds per loop, no pause, no script needed). It shows all ten items in this order: Personal umbrellas, Leased commercial buildings, Apartment portfolios, Condo and HOA communities, Self-storage, Senior housing, Small hotels, Second homes, Vacation rentals, Collections, with a bullet between each. The reference does it in CSS only: the ten items are written twice inside `.band .scroll .track` and the track slides by half its width (`@keyframes bandscroll`). Visitors with "reduce motion" turned on get the same list standing still, wrapped and centered. Earlier files showed this band frozen with five items; that was a still frame, not the design.
-9. **About Us hero.** Stays as the 3D ring (`images/ring3d.png`). There is no team group photo. Do not add one.
-10. **For Advisors, step 4** reads "We keep you in the loop."
+9. **About Us hero (Dec 15).** The 3D ring is replaced by a photo of four people talking over coffee by a window (`images/bg/about_hero.jpg`, Adobe Stock 1217822537, licensed). It uses the same half-screen panel as the For Advisors hero: on desktop it fills the right half of the screen from the header down to the next section and runs to the screen edge; on phones it is a full-width panel under the header, above the headline. Copy the `.hero.ph` rules and the hero markup from about-us.html. There is no team group photo; do not add one.
+10. **Footer tagline (Dec 15), all four pages.** The line under the logo in the footer now reads "The hidden architecture of financial freedom." It replaces "Insurance for California real estate and the people who own it." Change only the footer; the homepage hero sentence that ends "for California real estate and the people who own it" stays as it is.
+11. **For Advisors, step 4** reads "We keep you in the loop."
 
 ## Rules that must hold
 
@@ -49,7 +50,7 @@ Open the deploy preview and each matching reference page side by side at 1280, 1
 - Nothing scrolls sideways at 1280 and wider, or on a phone.
 - Every FAQ opens and shows its answer.
 - The list in "The Whole Picture" band on the homepage is moving, on desktop and on a phone.
-- The For Advisors photo fills the right half of the hero with no white gap around it.
+- The For Advisors and About Us photos each fill the right half of their hero with no white gap around them.
 - The four pages link to each other from the header and footer.
 
 Then give Erik: the preview link, a short list of what you changed, anything in the reference you could not match and why, and what the pages look like at 768px and 1024px. Do not merge or publish until he says so.

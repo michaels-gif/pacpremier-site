@@ -137,6 +137,10 @@ footer{height:34px;background:linear-gradient(90deg,#9cc653,#3d7a3a)}
 .hero h1{white-space:normal;font-size:54px;line-height:1.08}
 .hero .copy{max-width:690px}
 .hero img{width:330px}
+/* About Us hero photo (Dec 15): same half-screen panel as For Advisors */
+.hero.ph{position:relative;min-height:624px;padding-right:572px}
+.hero.ph .pwrap{position:absolute;right:0;top:16px;bottom:72px;width:500px}
+.hero.ph .pwrap img.hphoto{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;object-position:56% 40%}
 .hero .sub{max-width:560px}
 .cta-row{display:flex;align-items:center;gap:28px}
 .textlink{font-weight:600;font-size:15px;color:var(--green);border-bottom:2px solid #a7c758;padding-bottom:2px}
@@ -198,6 +202,9 @@ nav span:not(.btn){display:none}
 nav .btn{padding:10px 14px;font-size:11px}
 .hero{flex-direction:column-reverse;align-items:flex-start;padding:20px 24px 48px;gap:18px}
 .hero img{width:104px;align-self:flex-start}
+.hero.ph{min-height:0;padding-right:24px}
+.hero.ph .pwrap{position:relative;top:auto;bottom:auto;right:auto;width:calc(100% + 48px);height:290px;margin:-20px -24px 6px}
+.hero.ph .pwrap img.hphoto{object-position:56% 40%}
 .hero h1{font-size:36px}
 .hero .sub{font-size:18px;margin:18px 0 26px}
 .cta-row{gap:20px}
@@ -378,6 +385,10 @@ html{overflow-x:auto}
 body{width:auto;min-width:1232px;overflow-x:clip}
 header{padding-left:var(--pad);padding-right:var(--pad)}
 .hero:not(.ph){padding-right:var(--pad)}
+.hero.ph{display:block;position:relative;min-height:0;padding:76px var(--pad) 84px}
+.hero.ph .copy{max-width:calc(50% - 56px)}
+.hero.ph .pwrap{position:absolute;top:0;bottom:0;left:50%;right:0;width:auto;height:auto}
+.hero.ph .pwrap img.hphoto{object-position:56% 40%}
 .ribbon{overflow:visible}
 .rb,.rf,.rt,.rib-team,.rib-360{left:var(--gut)}
 .rib-adv,.rib-c{right:var(--gut)}
@@ -393,13 +404,13 @@ header a,nav a{color:inherit;text-decoration:none}
   <nav><a href="about-us.html"><span>About Us</span></a><a href="for-advisors.html"><span>For Advisors</span></a><a href="contact.html"><span class="btn">Get started</span></a></nav>
 </header>
 
-<section class="hero about-hero">
+<section class="hero ph about-hero">
   <div class="copy">
     <h1>Good people to have on your side.</h1>
     <div class="sub">We advise California real estate owners on all of their insurance, with one advisor holding the whole picture and a team behind them.</div>
     <div class="cta-row"><span class="btn">Get started</span></div>
   </div>
-  <img src="images/ring3d.png" alt="">
+  <div class="pwrap"><img class="hphoto" src="images/bg/about_hero.jpg" alt="A small team talking together"></div>
 </section>
 
 <section class="story">
@@ -475,7 +486,7 @@ header a,nav a{color:inherit;text-decoration:none}
 
 <section class="site-footer">
   <div class="fcols">
-    <div class="fbrand"><img src="images/lockup_flat.png" alt="Pacific Premier Insurance Associates"><p>Insurance for California real estate and the people who own it.</p></div>
+    <div class="fbrand"><img src="images/lockup_flat.png" alt="Pacific Premier Insurance Associates"><p>The hidden architecture of financial freedom.</p></div>
     <div><div class="fh">Pages</div><a href="index.html">Home</a><a href="about-us.html">About Us</a><a href="for-advisors.html">For Advisors</a><a href="contact.html">Contact</a></div>
     <div><div class="fh">Contact</div><a href="tel:+18583864443">858-386-4443</a><a href="mailto:hello@pacpremier.com">hello@pacpremier.com</a><p>3517 Camino Del Rio S, Suite 215, PMB 1601<br>San Diego, CA 92108</p></div>
   </div>

@@ -1,5 +1,5 @@
-PACPREMIER WEBSITE: DESIGN FILES FOR THE BUILD (Dec 13, 2026)
-This package replaces every earlier one (Dec 8, Dec 11, Dec 12).
+PACPREMIER WEBSITE: DESIGN FILES FOR THE BUILD (Dec 15, 2026)
+This package replaces every earlier one (Dec 8, Dec 11, Dec 12, Dec 13).
 
 START HERE
 - Updating the live site with Claude Code: give it CLAUDE_CODE_INSTRUCTIONS.md.
@@ -25,8 +25,9 @@ LAYOUT
 - For Advisors hero: the photo is a panel filling the right half of the screen
   from the header down to the green band. On phones it is a full-width panel
   under the header.
-- About Us hero: the 3D ring. There is no team group photo (decided Dec 13);
-  an alternative for the top of this page is still open.
+- About Us hero: a photo of four people talking over coffee
+  (images/bg/about_hero.jpg, Adobe Stock 1217822537, licensed), in the same
+  half-screen panel as For Advisors. A leadership photo may replace it later.
 - Two layouts are defined: phones (600px and under) and desktop (1232px and
   wider). Between those, the pages hold the desktop layout at 1232px, so
   tablets and small laptop windows scroll sideways. A tablet layout has not
@@ -45,6 +46,11 @@ FAQS
 Every question on the Homepage (8) and For Advisors (12) has its answer filled
 in. The pages show the first one open; opening and closing on click is done in
 the live site, not in these files.
+
+CHANGED DEC 15
+- About Us: the 3D ring at the top is replaced by the photo above.
+- Footer, all pages: the line under the logo is now "The hidden architecture
+  of financial freedom."
 
 CHANGED DEC 13
 - Homepage: the list in "The Whole Picture" band now scrolls (all ten items, in a
