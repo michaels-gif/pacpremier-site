@@ -322,6 +322,9 @@ p{color:var(--body)}
 .faq .qa{max-width:960px}
 .rb,.rf,.rt,.rib-team,.rib-360{left:var(--gut)}
 .rib-adv,.rib-c{right:var(--gut)}
+/* Home: on very wide windows the ribbons beside the green band pass behind it, so they
+   never cover its scrolling list (the designers' file lets the team ribbon cross it) */
+.band{z-index:4}
 /* Home: room for the ribbon fold between the 360 heading and the text */
 .r360{gap:136px}
 /* For Advisors: the hero photo is a full panel, from the middle of the page to the
