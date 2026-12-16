@@ -44,8 +44,11 @@ for (const s of all) {
   }
 }
 
-// Photo for the photo hero. A design asset like the other background photos (public/images/bg).
-const heroPhoto = { src: '/images/bg/advisors_hero_wide.jpg', alt: 'Two professionals talking across a table' };
+// Photos for the hero layouts that have one. Design assets like the other background photos (public/images/bg).
+const heroPhotos: Record<string, { src: string; alt: string; width: number; height: number }> = {
+  photo: { src: '/images/bg/advisors_hero_wide.jpg', alt: 'Two professionals talking across a table', width: 2000, height: 1831 },
+  about: { src: '/images/bg/about_hero.jpg', alt: 'A small team talking together', width: 2000, height: 1334 },
+};
 
 const known = [
   'hero', 'proofStrip', 'stake', 'twoWays', 'photoStatement', 'teamStrip', 'band', 'stand', 'cardGrid',
@@ -58,7 +61,7 @@ for (const s of all) {
 ---
 {sections.map((s) => (
   <>
-    {s._type === 'hero' && <Hero title={s.title} sub={s.sub} primary={s.primary} link={s.link} variant={s.layout === 'about' ? 'about-hero' : undefined} showRing={s.showRing !== false} photo={s.layout === 'photo' ? heroPhoto : undefined} onPage={s.onPage} />}
+    {s._type === 'hero' && <Hero title={s.title} sub={s.sub} primary={s.primary} link={s.link} variant={s.layout === 'about' ? 'about-hero' : undefined} showRing={s.showRing !== false} photo={s.layout ? heroPhotos[s.layout] : undefined} onPage={s.onPage} />}
     {s._type === 'proofStrip' && <ProofStrip num={s.num} label={s.label} heading={s.heading} highlight={s.highlight} text={s.text} />}
     {s._type === 'stake' && <Stake lines={s.lines} wrap={s.wrap === true} />}
     {s._type === 'twoWays' && <TwoWays title={s.title} items={s.items} answerLabel={s.answerLabel} answer={s.answer} />}

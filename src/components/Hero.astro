@@ -1,8 +1,8 @@
 ---
 /*
   Page hero: big headline, intro line, button, optional text link, and on the right
-  either the 3D ring (can be switched off per page) or, with the "photo" layout,
-  a photo panel that fills the right half of the screen (For Advisors, Dec 13).
+  either the 3D ring (can be switched off per page) or a photo panel that fills the
+  right half of the screen (For Advisors, Dec 13; About Us, Dec 15).
   With the photo layout, the page's jump links (an onPageLinks section placed right
   after the hero) sit in the left column under the buttons; see Sections.astro.
 */
@@ -17,7 +17,7 @@ interface Props {
   /** Show the 3D ring on the right. On unless the page switches it off. */
   showRing?: boolean;
   /** Photo panel on the right instead of the ring */
-  photo?: { src: string; alt: string };
+  photo?: { src: string; alt: string; width: number; height: number };
   /** Jump links shown under the buttons (photo layout) */
   onPage?: { text: string; links: Link[] };
 }
@@ -41,7 +41,7 @@ const { title, sub, primary, link, variant, showRing = true, photo, onPage } = A
     )}
   </div>
   {photo ? (
-    <div class="pwrap"><img class="hphoto" src={photo.src} alt={photo.alt} width="2000" height="1831" fetchpriority="high"></div>
+    <div class="pwrap"><img class="hphoto" src={photo.src} alt={photo.alt} width={photo.width} height={photo.height} fetchpriority="high"></div>
   ) : (
     showRing && <img src="/images/ring3d.png" alt="" width="1014" height="1044">
   )}

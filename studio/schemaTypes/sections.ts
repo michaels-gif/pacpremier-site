@@ -64,7 +64,7 @@ export const sections = [
         options: {
           list: [
             {title: 'Standard', value: 'standard'},
-            {title: 'About Us', value: 'about'},
+            {title: 'About Us (photo on the right)', value: 'about'},
             {title: 'Photo on the right (jump links from the next section sit under the buttons)', value: 'photo'},
           ],
           layout: 'radio',
