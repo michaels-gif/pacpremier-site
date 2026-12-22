@@ -30,20 +30,38 @@ import TwoWays from './TwoWays.astro';
 import WhenList from './WhenList.astro';
 
 interface Props { sections: Section[] }
-const { sections } = Astro.props;
+const { sections: all } = Astro.props;
+
+// The photo hero (For Advisors) carries the page's jump links in its left column:
+// an onPageLinks section placed right after it is drawn inside the hero instead.
+const sections: Section[] = [];
+for (const s of all) {
+  const prev = sections[sections.length - 1];
+  if (s._type === 'onPageLinks' && prev?._type === 'hero' && prev.layout === 'photo' && !prev.onPage) {
+    sections[sections.length - 1] = { ...prev, onPage: { text: s.text, links: s.links } };
+  } else {
+    sections.push(s);
+  }
+}
+
+// Photos for the hero layouts that have one. Design assets like the other background photos (public/images/bg).
+const heroPhotos: Record<string, { src: string; alt: string; width: number; height: number }> = {
+  photo: { src: '/images/bg/advisors_hero_wide.jpg', alt: 'Two professionals talking across a table', width: 2000, height: 1831 },
+  about: { src: '/images/bg/about_hero.jpg', alt: 'A small team talking together', width: 2000, height: 1334 },
+};
 
 const known = [
   'hero', 'proofStrip', 'stake', 'twoWays', 'photoStatement', 'teamStrip', 'band', 'stand', 'cardGrid',
   'review360', 'advisorsTeaser', 'faq', 'contactBanner', 'onPageLinks', 'textSection', 'whenList', 'steps',
   'countList', 'advisorTrio', 'closePhoto', 'story', 'leaders', 'contactMain',
 ];
-for (const s of sections) {
+for (const s of all) {
   if (!known.includes(s._type)) throw new Error(`The page uses a section type the website does not have: "${s._type}"`);
 }
 ---
 {sections.map((s) => (
   <>
-    {s._type === 'hero' && <Hero title={s.title} sub={s.sub} primary={s.primary} link={s.link} variant={s.layout === 'about' ? 'about-hero' : undefined} />}
+    {s._type === 'hero' && <Hero title={s.title} sub={s.sub} primary={s.primary} link={s.link} variant={s.layout === 'about' ? 'about-hero' : undefined} showRing={s.showRing !== false} photo={s.layout ? heroPhotos[s.layout] : undefined} onPage={s.onPage} />}
     {s._type === 'proofStrip' && <ProofStrip num={s.num} label={s.label} heading={s.heading} highlight={s.highlight} text={s.text} />}
     {s._type === 'stake' && <Stake lines={s.lines} wrap={s.wrap === true} />}
     {s._type === 'twoWays' && <TwoWays title={s.title} items={s.items} answerLabel={s.answerLabel} answer={s.answer} />}
@@ -58,7 +76,7 @@ for (const s of sections) {
     {s._type === 'contactBanner' && <ContactBanner heading={s.heading} buttonLabel={s.buttonLabel} />}
     {s._type === 'onPageLinks' && <OnPageLinks text={s.text} links={s.links} />}
     {s._type === 'textSection' && <TextSection heading={s.heading} paragraphs={s.paragraphs} />}
-    {s._type === 'whenList' && <WhenList heading={s.heading} items={s.items} id={s.anchor} />}
+    {s._type === 'whenList' && <WhenList heading={s.heading} items={s.items} id={s.anchor} cta={s.cta} />}
     {s._type === 'steps' && <Steps heading={s.heading} steps={s.steps} id={s.anchor} />}
     {s._type === 'countList' && <CountList heading={s.heading} rows={s.rows} />}
     {s._type === 'advisorTrio' && <AdvisorTrio heading={s.heading} members={s.members} cta={s.cta} />}
