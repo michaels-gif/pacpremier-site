@@ -1,5 +1,5 @@
-PACPREMIER WEBSITE: DESIGN FILES FOR THE BUILD (Dec 15, 2026)
-This package replaces every earlier one (Dec 8, Dec 11, Dec 12, Dec 13).
+PACPREMIER WEBSITE: DESIGN FILES FOR THE BUILD (Dec 22, 2026)
+This package replaces every earlier one (Dec 8, Dec 11, Dec 12, Dec 13, Dec 15).
 
 START HERE
 - Updating the live site with Claude Code: give it CLAUDE_CODE_INSTRUCTIONS.md.
@@ -15,8 +15,8 @@ WHAT'S HERE
   background photos (coast, Tahoe, apartments), and the For Advisors hero photo
   (images/bg/advisors_hero_wide.jpg, Adobe Stock 1196351403, licensed, free tier).
 - fonts/   Poppins 300 to 700 (free from Google Fonts).
-- logo/PacPremier_logo.svg  Vector logo. Angelica is making the high-res 3D ring,
-  an EPS and a shorter "Pacific Premier" lockup.
+- logo/PacPremier_logo.svg  Vector logo. logo/PacPremier_3D_ring.svg is the final
+  3D ring. Angelica is making an EPS and a shorter "Pacific Premier" lockup.
 
 LAYOUT
 - Colored bands, photos and the footer run the full width of the browser.
@@ -46,6 +46,9 @@ FAQS
 Every question on the Homepage (8) and For Advisors (12) has its answer filled
 in. The pages show the first one open; opening and closing on click is done in
 the live site, not in these files.
+
+CHANGED DEC 22
+- Homepage: the 3D ring in the hero is the final version (images/ring3d.png).
 
 CHANGED DEC 15
 - About Us: the 3D ring at the top is replaced by the photo above.

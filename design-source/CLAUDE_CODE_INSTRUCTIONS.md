@@ -1,4 +1,4 @@
-# Instructions for Claude Code: bring the PacPremier site up to the Dec 13 design
+# Instructions for Claude Code: bring the PacPremier site up to the Dec 22 design
 
 You are working in the repository for the Pacific Premier Insurance Associates website (Astro, Sanity for content, deployed on Netlify). The site was first built from design files dated Dec 8. The design has moved on since then. Your job is to make the site match the reference files in this folder.
 
@@ -30,6 +30,9 @@ The reference pages are static HTML with all styles in one `<style>` block per p
 9. **About Us hero (Dec 15).** The 3D ring is replaced by a photo of four people talking over coffee by a window (`images/bg/about_hero.jpg`, Adobe Stock 1217822537, licensed). It uses the same half-screen panel as the For Advisors hero: on desktop it fills the right half of the screen from the header down to the next section and runs to the screen edge; on phones it is a full-width panel under the header, above the headline. Copy the `.hero.ph` rules and the hero markup from about-us.html. There is no team group photo; do not add one.
 10. **Footer tagline (Dec 15), all four pages.** The line under the logo in the footer now reads "The hidden architecture of financial freedom." It replaces "Insurance for California real estate and the people who own it." Change only the footer; the homepage hero sentence that ends "for California real estate and the people who own it" stays as it is.
 11. **For Advisors, step 4** reads "We keep you in the loop."
+12. **Homepage hero ring (Dec 22).** `images/ring3d.png` is a new file: the final 3D ring, with a shadow between the top and bottom ribbons and a transparent background. It replaces the old, softer image of the ring in the homepage hero, on desktop and phones. Same pixel size as before (1014 x 1044), same place, same width in the layout; only the picture changes. If the site serves images from Sanity or from its own optimized copy, replace that copy too, and clear any cached version. `logo/PacPremier_3D_ring.svg` is the vector original.
+
+If an earlier package (Dec 15) was already applied, item 12 is the only new change.
 
 ## Rules that must hold
 
@@ -51,6 +54,7 @@ Open the deploy preview and each matching reference page side by side at 1280, 1
 - Every FAQ opens and shows its answer.
 - The list in "The Whole Picture" band on the homepage is moving, on desktop and on a phone.
 - The For Advisors and About Us photos each fill the right half of their hero with no white gap around them.
+- The homepage hero shows the new ring (no white outline on the ribbons), on desktop and on a phone.
 - The four pages link to each other from the header and footer.
 
 Then give Erik: the preview link, a short list of what you changed, anything in the reference you could not match and why, and what the pages look like at 768px and 1024px. Do not merge or publish until he says so.
